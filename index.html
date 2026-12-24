@@ -7,116 +7,434 @@
 <title>Maungu | Receipt Manager</title>
 
 <style>
-:root{--o:#F85C05;--d:#17110B;--bg:#F6F5F2;--m:#77736E;--l:#E9E5DF;--g:#13734D;--r:#AE3232}
+:root{
+--o:#F85C05;
+--d:#17110B;
+--bg:#F6F5F2;
+--m:#77736E;
+--l:#E9E5DF;
+--g:#13734D;
+--r:#AE3232;
+}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--d);font:14px system-ui,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-.top{background:var(--d);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px}
+.top{
+background:var(--d);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px 14px;
+gap:8px
+}
+
 .brand{display:flex;align-items:center;gap:9px;font-weight:800}
 .brand img{width:34px;height:34px;border-radius:9px;background:var(--o);object-fit:contain}
 .who{font-size:11px;color:#C9C4BD;display:flex;align-items:center;gap:8px}
 
-nav{display:flex;gap:4px;overflow-x:auto;background:#30271F;padding:6px 10px}
-nav button{border:0;background:none;color:#C9C4BD;padding:9px 13px;border-radius:8px;font-weight:600;white-space:nowrap}
+nav{
+display:flex;
+gap:4px;
+overflow-x:auto;
+background:#30271F;
+padding:6px 10px
+}
+
+nav button{
+border:0;
+background:none;
+color:#C9C4BD;
+padding:9px 13px;
+border-radius:8px;
+font-weight:600;
+white-space:nowrap
+}
+
 nav button.on{background:var(--o);color:#fff}
 
 .wrap{max-width:1050px;margin:auto;padding:16px}
-h1{font-size:22px;margin:4px 0 4px}
+h1{font-size:22px;margin:4px 0}
 .sub{color:var(--m);margin:0 0 16px;font-size:12px}
 
-.btn{border:1px solid var(--l);background:#fff;color:var(--d);border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}
-.pri{background:var(--o);border-color:var(--o);color:#fff}
-.panel{background:#fff;border:1px solid var(--l);border-radius:13px;padding:16px;margin-bottom:16px}
+.btn{
+border:1px solid var(--l);
+background:#fff;
+color:var(--d);
+border-radius:9px;
+padding:10px 14px;
+font-weight:700;
+font-size:12px
+}
 
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:#fff;border:1px solid var(--l);border-radius:13px;padding:14px}
+.pri{background:var(--o);border-color:var(--o);color:#fff}
+
+.panel{
+background:#fff;
+border:1px solid var(--l);
+border-radius:13px;
+padding:16px;
+margin-bottom:16px
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-bottom:16px
+}
+
+@media(min-width:700px){
+.stats{grid-template-columns:repeat(4,1fr)}
+}
+
+.stat{
+background:#fff;
+border:1px solid var(--l);
+border-radius:13px;
+padding:14px
+}
+
 .stat small{color:var(--m)}
-.stat b{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+.stat b{
+display:block;
+font-size:20px;
+margin-top:8px;
+overflow-wrap:anywhere
+}
 
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:12px}
-th{font-size:10px;text-transform:uppercase;color:var(--m);text-align:left;background:#FAF9F7}
-th,td{padding:11px 9px;border-bottom:1px solid #F0EDE8;white-space:nowrap}
+th{
+font-size:10px;
+text-transform:uppercase;
+color:var(--m);
+text-align:left;
+background:#FAF9F7
+}
 
-.pill{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+th,td{
+padding:11px 9px;
+border-bottom:1px solid #F0EDE8;
+white-space:nowrap
+}
+
+.pill{
+padding:5px 9px;
+border-radius:20px;
+font-size:10px;
+font-weight:700
+}
+
 .Paid{background:#E2F5EC;color:var(--g)}
-.Partially{background:#FFF2D5;color:#986500}
 .Unpaid{background:#FBE8E7;color:var(--r)}
+
 .empty{text-align:center;color:var(--m);padding:28px}
 .lk{border:0;background:none;color:var(--o);font-weight:700;font-size:12px}
 
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){
+.grid{grid-template-columns:1fr 1fr}
+}
 
 .f{display:flex;flex-direction:column;gap:6px}
 .f label{font-size:11px;font-weight:700}
-input,select,textarea{width:100%;border:1px solid #DED9D1;border-radius:8px;padding:10px;background:#fff;color:var(--d)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--o)}
+
+input,select,textarea{
+width:100%;
+border:1px solid #DED9D1;
+border-radius:8px;
+padding:10px;
+background:#fff;
+color:var(--d)
+}
+
+input:focus,select:focus,textarea:focus{
+outline:0;
+border-color:var(--o)
+}
+
 .full{grid-column:1/-1}
 
-.st{font-weight:800;margin:20px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--l)}
-
-/* ITEM ROW WITH SIZE SELECTOR */
-.ir{
-display:grid;
-grid-template-columns:1.5fr 1fr .8fr .65fr 1fr .9fr 32px;
-gap:5px;
-align-items:center;
-margin-bottom:8px;
+.st{
+font-weight:800;
+margin:20px 0 10px;
+padding-bottom:8px;
+border-bottom:1px solid var(--l)
 }
-.ir input,.ir select{padding:9px 6px;font-size:12px;min-width:0}
-.lt{font-size:11px;font-weight:700;text-align:right}
-.x{border:0;background:#FBE8E7;color:var(--r);border-radius:7px;height:34px}
-.add{width:100%;border:1px dashed #D6CFC6;background:#FCFBF9;border-radius:8px;padding:10px;font-weight:700;color:var(--m)}
+
+/* NEW ITEM CARD LAYOUT */
+
+#items{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+margin-bottom:14px
+}
+
+.ir{
+background:#FCFBF9;
+border:1px solid var(--l);
+border-radius:13px;
+padding:14px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+min-width:0
+}
+
+.ir .field{
+display:flex;
+flex-direction:column;
+gap:5px;
+min-width:0
+}
+
+.ir .field.full{grid-column:1/-1}
+
+.ir label{
+font-size:11px;
+font-weight:700;
+color:#625C55
+}
+
+.ir input,.ir select{
+width:100%;
+min-width:0;
+padding:10px;
+font-size:13px;
+border:1px solid #DED9D1;
+border-radius:8px
+}
+
+.ir .lt{
+background:#FFF2E9;
+color:var(--o);
+font-weight:800;
+text-align:left;
+font-size:14px
+}
+
+.ir .item-heading{
+grid-column:1/-1;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--l);
+padding-bottom:9px;
+font-weight:800;
+font-size:12px
+}
+
+.ir .x{
+border:0;
+background:#FBE8E7;
+color:var(--r);
+border-radius:7px;
+padding:7px 11px;
+font-weight:700
+}
+
+.add{
+width:100%;
+border:1px dashed #D6CFC6;
+background:#FCFBF9;
+border-radius:9px;
+padding:13px;
+font-weight:700;
+color:var(--m)
+}
+
+.add:hover{border-color:var(--o);color:var(--o)}
 
 .pc{display:flex;gap:8px;flex-wrap:wrap}
-.pc label{flex:1;min-width:100px;position:relative}
-.pc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.pc span{display:block;text-align:center;padding:10px;border:1.5px solid #DED9D1;border-radius:9px;font-weight:800;font-size:12px}
-.pc input:checked+span.a{background:#E2F5EC;border-color:var(--g);color:var(--g)}
-.pc input:checked+span.b{background:#FFF2D5;border-color:#986500;color:#986500}
-.pc input:checked+span.c{background:#FBE8E7;border-color:var(--r);color:var(--r)}
+.pc label{flex:1;min-width:110px;position:relative}
 
-.tots{margin:18px 0 0 auto;max-width:300px;display:grid;gap:9px}
-.tl{display:flex;justify-content:space-between}
-.tl.big{border-top:1px solid var(--l);padding-top:10px;font-weight:800;font-size:16px}
+.pc input{
+position:absolute;
+opacity:0;
+inset:0;
+width:100%;
+height:100%;
+margin:0;
+cursor:pointer
+}
+
+.pc span{
+display:block;
+text-align:center;
+padding:11px;
+border:1.5px solid #DED9D1;
+border-radius:9px;
+font-weight:800;
+font-size:12px
+}
+
+.pc input:checked+span.a{
+background:#E2F5EC;
+border-color:var(--g);
+color:var(--g)
+}
+
+.pc input:checked+span.c{
+background:#FBE8E7;
+border-color:var(--r);
+color:var(--r)
+}
+
+.tots{
+margin:18px 0 0 auto;
+max-width:300px;
+display:grid;
+gap:9px
+}
+
+.tl{display:flex;justify-content:space-between;gap:12px}
+
+.tl.big{
+border-top:1px solid var(--l);
+padding-top:10px;
+font-weight:800;
+font-size:16px
+}
+
 .tl.big b{color:var(--o)}
-.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+
+.acts{
+display:flex;
+justify-content:flex-end;
+gap:8px;
+margin-top:18px
+}
 
 .flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .flt input{flex:1;min-width:160px}
 .flt select{width:auto}
 
-.bar{height:8px;background:#F0EDE8;border-radius:20px;overflow:hidden;margin:6px 0 12px}
+.bar{
+height:8px;
+background:#F0EDE8;
+border-radius:20px;
+overflow:hidden;
+margin:6px 0 12px
+}
+
 .bar i{display:block;height:100%;background:var(--o)}
 .bl{display:flex;justify-content:space-between;font-size:12px}
 
-.toast{position:fixed;right:14px;bottom:14px;background:var(--d);color:#fff;padding:13px 16px;border-radius:10px;font-size:12px;z-index:9;max-width:90vw}
+.toast{
+position:fixed;
+right:14px;
+bottom:14px;
+background:var(--d);
+color:#fff;
+padding:13px 16px;
+border-radius:10px;
+font-size:12px;
+z-index:9;
+max-width:90vw
+}
 
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:#fff;border:1px solid var(--l);border-radius:22px;max-width:400px;width:100%;padding:34px 26px;box-shadow:0 20px 40px #0001}
-.card .logo{width:56px;height:56px;border-radius:16px;background:var(--o);display:block;margin:0 auto 12px;object-fit:contain}
+.login{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px
+}
+
+.card{
+background:#fff;
+border:1px solid var(--l);
+border-radius:22px;
+max-width:400px;
+width:100%;
+padding:34px 26px;
+box-shadow:0 20px 40px #0001
+}
+
+.card .logo{
+width:56px;
+height:56px;
+border-radius:16px;
+background:var(--o);
+display:block;
+margin:0 auto 12px;
+object-fit:contain
+}
+
 .card h2{text-align:center;margin:0}
 .card p.t{text-align:center;color:var(--m);font-size:12px;margin:6px 0 22px}
 .card .f{margin-bottom:14px}
-.card button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--o);color:#fff;font-weight:800}
 
-.rp{max-width:700px;margin:auto;background:#fff;border:1px solid var(--l);padding:26px}
-.rh{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--d);padding-bottom:16px}
-.rh img{width:46px;height:46px;border-radius:12px;background:var(--o);object-fit:contain}
-.rm{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-size:12px}
-.rt{margin:16px 0 0 auto;max-width:260px;display:grid;gap:8px}
-.th{text-align:center;border-top:1px solid #ddd;margin-top:22px;padding-top:14px;font-size:12px}
+.card button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:12px;
+background:var(--o);
+color:#fff;
+font-weight:800
+}
+
+.rp{
+max-width:700px;
+margin:auto;
+background:#fff;
+border:1px solid var(--l);
+padding:26px
+}
+
+.rh{
+display:flex;
+align-items:center;
+gap:12px;
+border-bottom:2px solid var(--d);
+padding-bottom:16px
+}
+
+.rh img{
+width:46px;
+height:46px;
+border-radius:12px;
+background:var(--o);
+object-fit:contain
+}
+
+.rm{
+display:flex;
+justify-content:space-between;
+gap:12px;
+margin:18px 0;
+font-size:12px
+}
+
+.rt{
+margin:16px 0 0 auto;
+max-width:260px;
+display:grid;
+gap:8px
+}
+
+.th{
+text-align:center;
+border-top:1px solid #ddd;
+margin-top:22px;
+padding-top:14px;
+font-size:12px
+}
+
+@media(max-width:650px){
+#items{grid-template-columns:1fr}
+}
 
 @media(max-width:600px){
 .wrap{padding:12px}
 .panel{padding:12px}
-.ir{min-width:650px}
-#items{overflow-x:auto}
 .rp{padding:15px}
 .rm{font-size:11px}
 }
@@ -265,7 +583,6 @@ body{background:#fff}
 <label>PAYMENT STATUS *</label>
 <div class="pc">
 <label><input type="radio" name="ps" value="Paid"><span class="a">Paid</span></label>
-<label><input type="radio" name="ps" value="Partially Paid"><span class="b">Partially Paid</span></label>
 <label><input type="radio" name="ps" value="Unpaid"><span class="c">Unpaid</span></label>
 </div>
 </div>
@@ -301,7 +618,6 @@ body{background:#fff}
 <select id="sf">
 <option value="">All statuses</option>
 <option>Paid</option>
-<option>Partially Paid</option>
 <option>Unpaid</option>
 </select>
 <button class="btn" onclick="csv()">CSV ↓</button>
@@ -403,7 +719,15 @@ month:'short',
 year:'numeric'
 });
 
-const pill=s=>`<span class="pill ${s.split(' ')[0]}">${esc(s)}</span>`;
+/* LEGACY PARTIALLY PAID RECORDS DISPLAY AS UNPAID */
+function cleanStatus(s){
+return s==='Paid'?'Paid':'Unpaid';
+}
+
+const pill=s=>{
+const status=cleanStatus(s);
+return `<span class="pill ${status}">${status}</span>`;
+};
 
 let user=null,sales=[],tt;
 
@@ -491,7 +815,7 @@ show('login');
 }
 });
 
-/* ITEM MANAGEMENT - SIZE SUPPORT */
+/* ITEM MANAGEMENT */
 
 const rows=()=>[...document.querySelectorAll('.ir')];
 
@@ -501,22 +825,45 @@ const r=document.createElement('div');
 r.className='ir';
 
 r.innerHTML=`
-<input class="n" placeholder="Item">
-<input class="c" placeholder="Colour">
+<div class="item-heading">
+<span>ITEM DETAILS</span>
+<button type="button" class="x">Remove</button>
+</div>
 
+<div class="field full">
+<label>ITEM NAME</label>
+<input class="n" placeholder="e.g. Polo shirt" required>
+</div>
+
+<div class="field">
+<label>COLOUR</label>
+<input class="c" placeholder="e.g. Black">
+</div>
+
+<div class="field">
+<label>SIZE</label>
 <select class="sz" aria-label="Clothing size">
-<option value="">Size</option>
+<option value="">Select size</option>
 <option value="L">L</option>
 <option value="XL">XL</option>
 <option value="XXL">XXL</option>
 </select>
+</div>
 
+<div class="field">
+<label>QUANTITY</label>
 <input class="q" type="number" min="1" value="1">
+</div>
+
+<div class="field">
+<label>UNIT PRICE (GH₵)</label>
 <input class="p" type="number" min="0" step=".01" placeholder="0.00">
+</div>
 
-<span class="lt">GH₵0.00</span>
-
-<button type="button" class="x">×</button>
+<div class="field full">
+<label>ITEM SUBTOTAL</label>
+<input class="lt" type="text" value="GH₵0.00" readonly>
+</div>
 `;
 
 r.addEventListener('input',calc);
@@ -583,7 +930,7 @@ balance:Math.max(0,Math.round((total-paid)*100)/100)
 function calc(){
 
 rows().forEach(r=>{
-r.querySelector('.lt').textContent=money(
+r.querySelector('.lt').value=money(
 (+r.querySelector('.q').value||0)*
 (+r.querySelector('.p').value||0)
 );
@@ -658,7 +1005,7 @@ items:it,
 ...t,
 
 paymentMethod:$('pm').value,
-paymentStatus:ps.value,
+paymentStatus:cleanStatus(ps.value),
 notes:$('nt').value.trim()
 };
 
@@ -738,7 +1085,7 @@ const f=$('sf').value;
 const l=sales.filter(s=>
 (!q||[s.receiptNumber,s.customerName,s.customerPhone]
 .join(' ').toLowerCase().includes(q))
-&&(!f||s.paymentStatus===f)
+&&(!f||cleanStatus(s.paymentStatus)===f)
 );
 
 $('hR').innerHTML=l.map(s=>
@@ -770,9 +1117,9 @@ $('rP').textContent=money(P);
 $('rB').textContent=money(B);
 $('rA').textContent=money(sales.length?T/sales.length:0);
 
-$('sB').innerHTML=['Paid','Partially Paid','Unpaid'].map(k=>{
+$('sB').innerHTML=['Paid','Unpaid'].map(k=>{
 
-const c=sales.filter(s=>s.paymentStatus===k).length;
+const c=sales.filter(s=>cleanStatus(s.paymentStatus)===k).length;
 const p=sales.length?c/sales.length*100:0;
 
 return`
@@ -812,11 +1159,8 @@ const s=sales.find(x=>x.id===id);
 
 if(!s)return note('Receipt not found.');
 
-const col=s.paymentStatus==='Paid'
-?'#13734D'
-:s.paymentStatus==='Unpaid'
-?'#AE3232'
-:'#986500';
+const status=cleanStatus(s.paymentStatus);
+const col=status==='Paid'?'#13734D':'#AE3232';
 
 $('rc').innerHTML=`
 
@@ -870,7 +1214,7 @@ ${(s.items||[]).map(i=>`
 
 <tr>
 <td><b>${esc(i.name)}</b></td>
-<td>${esc(i.colorName)}</td>
+<td>${esc(i.colorName||'—')}</td>
 <td><b>${esc(i.size||'—')}</b></td>
 <td>${i.quantity}</td>
 <td>${money(i.unitPrice)}</td>
@@ -921,7 +1265,7 @@ ${(s.items||[]).map(i=>`
 <b>Payment method:</b> ${esc(s.paymentMethod)}
 <br>
 <b>Status:</b>
-<b style="color:${col}">${esc(s.paymentStatus)}</b>
+<b style="color:${col}">${status}</b>
 ${s.notes?'<br><b>Notes:</b> '+esc(s.notes):''}
 </p>
 
@@ -981,7 +1325,7 @@ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 
 }
 
-/* CSV BACKUP - INCLUDES CLOTHING SIZES */
+/* CSV BACKUP */
 
 function csv(){
 
@@ -1017,7 +1361,7 @@ s.total,
 s.paid,
 s.balance,
 s.paymentMethod,
-s.paymentStatus,
+cleanStatus(s.paymentStatus),
 
 (s.items||[]).map(i=>
 i.name+
@@ -1038,15 +1382,22 @@ x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
 'text/csv;charset=utf-8;'
 );
 
-/* JSON BACKUP */
+/* END CSV */
 
 }
 
+/* JSON BACKUP */
+
 function json(){
+
+const backup=sales.map(s=>({
+...s,
+paymentStatus:cleanStatus(s.paymentStatus)
+}));
 
 dl(
 'maungu-backup.json',
-JSON.stringify(sales,null,2),
+JSON.stringify(backup,null,2),
 'application/json'
 );
 
