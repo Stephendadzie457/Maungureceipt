@@ -3,485 +3,729 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+
 <title>Maungu | Receipt Manager</title>
 
+<meta name="theme-color" content="#17110B">
+<meta name="description" content="Maungu's Couture and Trade - Receipt and Sales Manager">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maungu">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./logo-mark-clean.png">
+
 <style>
-:root{
---o:#F85C05;
---d:#17110B;
---bg:#F6F5F2;
---m:#77736E;
---l:#E9E5DF;
---g:#13734D;
---r:#AE3232;
+:root {
+    --o:#F85C05;
+    --d:#17110B;
+    --bg:#F6F5F2;
+    --m:#77736E;
+    --l:#E9E5DF;
+    --g:#13734D;
+    --r:#AE3232;
 }
 
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--d);font:14px system-ui,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+* {box-sizing:border-box}
 
-.top{
-background:var(--d);
-color:#fff;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:10px 14px;
-gap:8px
+html {
+    width:100%;
+    min-height:100%;
+    overscroll-behavior:none;
 }
 
-.brand{display:flex;align-items:center;gap:9px;font-weight:800}
-.brand img{width:34px;height:34px;border-radius:9px;background:var(--o);object-fit:contain}
-.who{font-size:11px;color:#C9C4BD;display:flex;align-items:center;gap:8px}
-
-nav{
-display:flex;
-gap:4px;
-overflow-x:auto;
-background:#30271F;
-padding:6px 10px
+body {
+    margin:0;
+    width:100%;
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--d);
+    font:14px system-ui,Arial,sans-serif;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
 }
 
-nav button{
-border:0;
-background:none;
-color:#C9C4BD;
-padding:9px 13px;
-border-radius:8px;
-font-weight:600;
-white-space:nowrap
+button,input,select,textarea {font:inherit}
+button {cursor:pointer;touch-action:manipulation}
+.hidden {display:none!important}
+
+/* APPLICATION SHELL */
+
+#shell:not(.hidden) {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
 }
 
-nav button.on{background:var(--o);color:#fff}
-
-.wrap{max-width:1050px;margin:auto;padding:16px}
-h1{font-size:22px;margin:4px 0}
-.sub{color:var(--m);margin:0 0 16px;font-size:12px}
-
-.btn{
-border:1px solid var(--l);
-background:#fff;
-color:var(--d);
-border-radius:9px;
-padding:10px 14px;
-font-weight:700;
-font-size:12px
+.top {
+    background:var(--d);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    padding-top:max(10px,env(safe-area-inset-top));
+    gap:8px;
+    flex-shrink:0;
 }
 
-.pri{background:var(--o);border-color:var(--o);color:#fff}
-
-.panel{
-background:#fff;
-border:1px solid var(--l);
-border-radius:13px;
-padding:16px;
-margin-bottom:16px
+.brand {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-weight:800;
 }
 
-.stats{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-margin-bottom:16px
+.brand img {
+    width:34px;
+    height:34px;
+    border-radius:9px;
+    background:var(--o);
+    object-fit:contain;
 }
 
-@media(min-width:700px){
-.stats{grid-template-columns:repeat(4,1fr)}
+.who {
+    font-size:11px;
+    color:#C9C4BD;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
 }
 
-.stat{
-background:#fff;
-border:1px solid var(--l);
-border-radius:13px;
-padding:14px
+nav {
+    display:flex;
+    gap:4px;
+    overflow-x:auto;
+    background:#30271F;
+    padding:6px 10px;
+    flex-shrink:0;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
 }
 
-.stat small{color:var(--m)}
-.stat b{
-display:block;
-font-size:20px;
-margin-top:8px;
-overflow-wrap:anywhere
+nav::-webkit-scrollbar {display:none}
+
+nav button {
+    border:0;
+    background:none;
+    color:#C9C4BD;
+    padding:9px 13px;
+    border-radius:8px;
+    font-weight:600;
+    white-space:nowrap;
+    min-height:40px;
 }
 
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th{
-font-size:10px;
-text-transform:uppercase;
-color:var(--m);
-text-align:left;
-background:#FAF9F7
+nav button.on {
+    background:var(--o);
+    color:#fff;
 }
 
-th,td{
-padding:11px 9px;
-border-bottom:1px solid #F0EDE8;
-white-space:nowrap
+/* SCROLLABLE CONTENT */
+
+.wrap {
+    width:100%;
+    max-width:1050px;
+    margin:auto;
+    padding:16px;
 }
 
-.pill{
-padding:5px 9px;
-border-radius:20px;
-font-size:10px;
-font-weight:700
+#shell > .wrap {
+    flex:1;
+    width:100%;
+    max-width:100%;
+    min-height:0;
+    margin:0;
+    padding:16px;
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
+    padding-bottom:max(24px,env(safe-area-inset-bottom));
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
 }
 
-.Paid{background:#E2F5EC;color:var(--g)}
-.Unpaid{background:#FBE8E7;color:var(--r)}
+h1 {font-size:22px;margin:4px 0}
+.sub {color:var(--m);margin:0 0 16px;font-size:12px}
 
-.empty{text-align:center;color:var(--m);padding:28px}
-.lk{border:0;background:none;color:var(--o);font-weight:700;font-size:12px}
-
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:700px){
-.grid{grid-template-columns:1fr 1fr}
+.btn {
+    border:1px solid var(--l);
+    background:#fff;
+    color:var(--d);
+    border-radius:9px;
+    padding:10px 14px;
+    font-weight:700;
+    font-size:12px;
+    min-height:40px;
 }
 
-.f{display:flex;flex-direction:column;gap:6px}
-.f label{font-size:11px;font-weight:700}
-
-input,select,textarea{
-width:100%;
-border:1px solid #DED9D1;
-border-radius:8px;
-padding:10px;
-background:#fff;
-color:var(--d)
+.btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
 }
 
-input:focus,select:focus,textarea:focus{
-outline:0;
-border-color:var(--o)
+.pri {
+    background:var(--o);
+    border-color:var(--o);
+    color:#fff;
 }
 
-.full{grid-column:1/-1}
-
-.st{
-font-weight:800;
-margin:20px 0 10px;
-padding-bottom:8px;
-border-bottom:1px solid var(--l)
+.panel {
+    background:#fff;
+    border:1px solid var(--l);
+    border-radius:13px;
+    padding:16px;
+    margin-bottom:16px;
 }
 
-/* NEW ITEM CARD LAYOUT */
-
-#items{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px;
-margin-bottom:14px
+.stats {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:16px;
 }
 
-.ir{
-background:#FCFBF9;
-border:1px solid var(--l);
-border-radius:13px;
-padding:14px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-min-width:0
+.stat {
+    background:#fff;
+    border:1px solid var(--l);
+    border-radius:13px;
+    padding:14px;
+    min-width:0;
 }
 
-.ir .field{
-display:flex;
-flex-direction:column;
-gap:5px;
-min-width:0
+.stat small {color:var(--m)}
+.stat b {
+    display:block;
+    font-size:20px;
+    margin-top:8px;
+    overflow-wrap:anywhere;
 }
 
-.ir .field.full{grid-column:1/-1}
-
-.ir label{
-font-size:11px;
-font-weight:700;
-color:#625C55
+.tw {
+    max-width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
 }
 
-.ir input,.ir select{
-width:100%;
-min-width:0;
-padding:10px;
-font-size:13px;
-border:1px solid #DED9D1;
-border-radius:8px
+table {
+    border-collapse:collapse;
+    width:100%;
+    font-size:12px;
 }
 
-.ir .lt{
-background:#FFF2E9;
-color:var(--o);
-font-weight:800;
-text-align:left;
-font-size:14px
+th {
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--m);
+    text-align:left;
+    background:#FAF9F7;
 }
 
-.ir .item-heading{
-grid-column:1/-1;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--l);
-padding-bottom:9px;
-font-weight:800;
-font-size:12px
+th,td {
+    padding:11px 9px;
+    border-bottom:1px solid #F0EDE8;
+    white-space:nowrap;
 }
 
-.ir .x{
-border:0;
-background:#FBE8E7;
-color:var(--r);
-border-radius:7px;
-padding:7px 11px;
-font-weight:700
+.pill {
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
 }
 
-.add{
-width:100%;
-border:1px dashed #D6CFC6;
-background:#FCFBF9;
-border-radius:9px;
-padding:13px;
-font-weight:700;
-color:var(--m)
+.Paid {background:#E2F5EC;color:var(--g)}
+.Unpaid {background:#FBE8E7;color:var(--r)}
+
+.empty {
+    text-align:center;
+    color:var(--m);
+    padding:28px;
 }
 
-.add:hover{border-color:var(--o);color:var(--o)}
-
-.pc{display:flex;gap:8px;flex-wrap:wrap}
-.pc label{flex:1;min-width:110px;position:relative}
-
-.pc input{
-position:absolute;
-opacity:0;
-inset:0;
-width:100%;
-height:100%;
-margin:0;
-cursor:pointer
+.lk {
+    border:0;
+    background:none;
+    color:var(--o);
+    font-weight:700;
+    font-size:12px;
+    padding:7px;
 }
 
-.pc span{
-display:block;
-text-align:center;
-padding:11px;
-border:1.5px solid #DED9D1;
-border-radius:9px;
-font-weight:800;
-font-size:12px
+.grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
 }
 
-.pc input:checked+span.a{
-background:#E2F5EC;
-border-color:var(--g);
-color:var(--g)
+.f {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:0;
 }
 
-.pc input:checked+span.c{
-background:#FBE8E7;
-border-color:var(--r);
-color:var(--r)
+.f label {
+    font-size:11px;
+    font-weight:700;
 }
 
-.tots{
-margin:18px 0 0 auto;
-max-width:300px;
-display:grid;
-gap:9px
+input,select,textarea {
+    width:100%;
+    min-width:0;
+    border:1px solid #DED9D1;
+    border-radius:8px;
+    padding:11px;
+    background:#fff;
+    color:var(--d);
+    font-size:16px;
 }
 
-.tl{display:flex;justify-content:space-between;gap:12px}
-
-.tl.big{
-border-top:1px solid var(--l);
-padding-top:10px;
-font-weight:800;
-font-size:16px
+input:focus,select:focus,textarea:focus {
+    outline:0;
+    border-color:var(--o);
 }
 
-.tl.big b{color:var(--o)}
+textarea {resize:vertical;min-height:75px}
+.full {grid-column:1/-1}
 
-.acts{
-display:flex;
-justify-content:flex-end;
-gap:8px;
-margin-top:18px
+.st {
+    font-weight:800;
+    margin:20px 0 10px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--l);
 }
 
-.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.flt input{flex:1;min-width:160px}
-.flt select{width:auto}
+/* ITEM CARDS */
 
-.bar{
-height:8px;
-background:#F0EDE8;
-border-radius:20px;
-overflow:hidden;
-margin:6px 0 12px
+#items {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:14px;
 }
 
-.bar i{display:block;height:100%;background:var(--o)}
-.bl{display:flex;justify-content:space-between;font-size:12px}
-
-.toast{
-position:fixed;
-right:14px;
-bottom:14px;
-background:var(--d);
-color:#fff;
-padding:13px 16px;
-border-radius:10px;
-font-size:12px;
-z-index:9;
-max-width:90vw
+.ir {
+    background:#FCFBF9;
+    border:1px solid var(--l);
+    border-radius:13px;
+    padding:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    min-width:0;
 }
 
-.login{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px
+.ir .field {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    min-width:0;
 }
 
-.card{
-background:#fff;
-border:1px solid var(--l);
-border-radius:22px;
-max-width:400px;
-width:100%;
-padding:34px 26px;
-box-shadow:0 20px 40px #0001
+.ir .field.full {grid-column:1/-1}
+
+.ir label {
+    font-size:11px;
+    font-weight:700;
+    color:#625C55;
 }
 
-.card .logo{
-width:56px;
-height:56px;
-border-radius:16px;
-background:var(--o);
-display:block;
-margin:0 auto 12px;
-object-fit:contain
+.ir input,.ir select {
+    width:100%;
+    min-width:0;
+    padding:10px;
+    font-size:16px;
+    border:1px solid #DED9D1;
+    border-radius:8px;
 }
 
-.card h2{text-align:center;margin:0}
-.card p.t{text-align:center;color:var(--m);font-size:12px;margin:6px 0 22px}
-.card .f{margin-bottom:14px}
-
-.card button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:12px;
-background:var(--o);
-color:#fff;
-font-weight:800
+.ir .lt {
+    background:#FFF2E9;
+    color:var(--o);
+    font-weight:800;
+    text-align:left;
+    font-size:14px;
 }
 
-.rp{
-max-width:700px;
-margin:auto;
-background:#fff;
-border:1px solid var(--l);
-padding:26px
+.item-heading {
+    grid-column:1/-1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--l);
+    padding-bottom:9px;
+    font-weight:800;
+    font-size:12px;
 }
 
-.rh{
-display:flex;
-align-items:center;
-gap:12px;
-border-bottom:2px solid var(--d);
-padding-bottom:16px
+.item-heading .number {
+    color:var(--o);
+    margin-right:5px;
 }
 
-.rh img{
-width:46px;
-height:46px;
-border-radius:12px;
-background:var(--o);
-object-fit:contain
+.ir .x {
+    border:0;
+    background:#FBE8E7;
+    color:var(--r);
+    border-radius:7px;
+    padding:8px 11px;
+    font-weight:700;
+    min-height:36px;
 }
 
-.rm{
-display:flex;
-justify-content:space-between;
-gap:12px;
-margin:18px 0;
-font-size:12px
+.add {
+    width:100%;
+    border:1px dashed #D6CFC6;
+    background:#FCFBF9;
+    border-radius:9px;
+    padding:13px;
+    font-weight:700;
+    color:var(--m);
+    min-height:45px;
 }
 
-.rt{
-margin:16px 0 0 auto;
-max-width:260px;
-display:grid;
-gap:8px
+.add:hover {border-color:var(--o);color:var(--o)}
+
+.pc {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
 }
 
-.th{
-text-align:center;
-border-top:1px solid #ddd;
-margin-top:22px;
-padding-top:14px;
-font-size:12px
+.pc label {
+    flex:1;
+    min-width:110px;
+    position:relative;
 }
 
-@media(max-width:650px){
-#items{grid-template-columns:1fr}
+.pc input {
+    position:absolute;
+    opacity:0;
+    inset:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    cursor:pointer;
 }
 
-@media(max-width:600px){
-.wrap{padding:12px}
-.panel{padding:12px}
-.rp{padding:15px}
-.rm{font-size:11px}
+.pc span {
+    display:block;
+    text-align:center;
+    padding:11px;
+    border:1.5px solid #DED9D1;
+    border-radius:9px;
+    font-weight:800;
+    font-size:12px;
 }
 
-@media print{
-.top,nav,.np{display:none!important}
-body{background:#fff}
-.wrap{padding:0}
-.rp{border:0}
+.pc input:checked+span.a {
+    background:#E2F5EC;
+    border-color:var(--g);
+    color:var(--g);
+}
+
+.pc input:checked+span.c {
+    background:#FBE8E7;
+    border-color:var(--r);
+    color:var(--r);
+}
+
+.tots {
+    margin:18px 0 0 auto;
+    max-width:300px;
+    display:grid;
+    gap:9px;
+}
+
+.tl {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.tl.big {
+    border-top:1px solid var(--l);
+    padding-top:10px;
+    font-weight:800;
+    font-size:16px;
+}
+
+.tl.big b {color:var(--o)}
+
+.acts {
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+
+.flt {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.flt input {flex:1;min-width:160px}
+.flt select {width:auto}
+
+.bar {
+    height:8px;
+    background:#F0EDE8;
+    border-radius:20px;
+    overflow:hidden;
+    margin:6px 0 12px;
+}
+
+.bar i {display:block;height:100%;background:var(--o)}
+.bl {display:flex;justify-content:space-between;font-size:12px}
+
+/* TOAST */
+
+.toast {
+    position:fixed;
+    right:14px;
+    bottom:max(14px,env(safe-area-inset-bottom));
+    background:var(--d);
+    color:#fff;
+    padding:13px 16px;
+    border-radius:10px;
+    font-size:12px;
+    z-index:99;
+    max-width:90vw;
+    box-shadow:0 5px 20px #0002;
+}
+
+/* LOGIN */
+
+#loginPage {
+    min-height:100vh;
+    min-height:100dvh;
+}
+
+.login {
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    padding-top:max(20px,env(safe-area-inset-top));
+    padding-bottom:max(20px,env(safe-area-inset-bottom));
+}
+
+.card {
+    background:#fff;
+    border:1px solid var(--l);
+    border-radius:22px;
+    max-width:400px;
+    width:100%;
+    padding:34px 26px;
+    box-shadow:0 20px 40px #0001;
+}
+
+.card .logo {
+    width:56px;
+    height:56px;
+    border-radius:16px;
+    background:var(--o);
+    display:block;
+    margin:0 auto 12px;
+    object-fit:contain;
+}
+
+.card h2 {text-align:center;margin:0}
+.card p.t {
+    text-align:center;
+    color:var(--m);
+    font-size:12px;
+    margin:6px 0 22px;
+}
+
+.card .f {margin-bottom:14px}
+
+.card button {
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    background:var(--o);
+    color:#fff;
+    font-weight:800;
+}
+
+/* RECEIPT */
+
+.rp {
+    max-width:700px;
+    width:100%;
+    margin:auto;
+    background:#fff;
+    border:1px solid var(--l);
+    padding:26px;
+}
+
+.rh {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-bottom:2px solid var(--d);
+    padding-bottom:16px;
+}
+
+.rh img {
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--o);
+    object-fit:contain;
+}
+
+.rm {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin:18px 0;
+    font-size:12px;
+}
+
+.rt {
+    margin:16px 0 0 auto;
+    max-width:260px;
+    display:grid;
+    gap:8px;
+}
+
+.th {
+    text-align:center;
+    border-top:1px solid #ddd;
+    margin-top:22px;
+    padding-top:14px;
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:700px) {
+    .stats {grid-template-columns:repeat(4,1fr)}
+    .grid {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:650px) {
+    #items {grid-template-columns:1fr}
+}
+
+@media(max-width:600px) {
+    #shell > .wrap {padding:12px}
+    .panel {padding:12px}
+    .rp {padding:15px}
+    .rm {font-size:11px}
+    .top {padding-left:12px;padding-right:12px}
+    .who {font-size:10px}
+    .brand {font-size:13px}
+    .stat {padding:12px}
+    .stat b {font-size:17px}
+}
+
+@media(display-mode:standalone) {
+    body {min-height:100dvh}
+}
+
+@media print {
+    @page {margin:12mm}
+
+    body {background:#fff}
+
+    .top,nav,.np,.toast {display:none!important}
+
+    #shell:not(.hidden) {
+        display:block;
+        height:auto;
+        overflow:visible;
+    }
+
+    #shell > .wrap {
+        display:block;
+        padding:0;
+        overflow:visible;
+    }
+
+    #receiptPage {display:block!important}
+
+    .rp {
+        border:0;
+        max-width:100%;
+        padding:0;
+    }
+
+    .tw {overflow:visible}
+    table {font-size:10px}
+    th,td {padding:7px 5px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOGIN -->
+
 <section id="loginPage" class="pg hidden">
 <div class="login">
 <div class="card">
-<img class="logo" src="logo-mark-clean.png" alt="">
+
+<img class="logo" src="logo-mark-clean.png" alt="Maungu">
+
 <h2>MAUNGU</h2>
+
 <p class="t">Maungu's Couture and Trade · Men's Fashion · Ghana</p>
 
 <form id="loginForm">
+
 <div class="f">
 <label>YOUR EMAIL</label>
-<input type="email" id="em" required autocomplete="email" placeholder="Enter your email">
+<input type="email" id="em" required autocomplete="username" placeholder="Enter your email">
 </div>
+
 <div class="f">
 <label>PASSWORD</label>
 <input type="password" id="pw" required autocomplete="current-password" placeholder="Enter your password">
 </div>
+
 <button type="submit">SIGN IN</button>
+
 </form>
 </div>
 </div>
 </section>
 
+
+<!-- APPLICATION -->
+
 <div id="shell" class="hidden">
 
 <div class="top">
+
 <div class="brand">
-<img src="logo-mark-clean.png" alt="">MAUNGU
+<img src="logo-mark-clean.png" alt="">
+MAUNGU
 </div>
+
 <div class="who">
 <span id="who"></span>
 <button class="btn" id="out" style="padding:6px 10px">Sign out</button>
 </div>
+
 </div>
 
 <nav>
@@ -494,36 +738,54 @@ body{background:#fff}
 <div class="wrap">
 
 <!-- DASHBOARD -->
+
 <section id="dashboardPage" class="pg hidden">
+
 <h1>Good business starts here.</h1>
 <p class="sub">Track receipts, payments and sales in one place.</p>
 
 <div class="stats">
+
 <div class="stat"><small>Total sales</small><b id="dS">GH₵0.00</b></div>
 <div class="stat"><small>Collected</small><b id="dP">GH₵0.00</b></div>
 <div class="stat"><small>Outstanding</small><b id="dB">GH₵0.00</b></div>
 <div class="stat"><small>Receipts</small><b id="dC">0</b></div>
+
 </div>
 
 <div class="panel">
+
 <b>Recent transactions</b>
+
 <div class="tw">
 <table>
 <thead>
-<tr><th>Receipt / Customer</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr>
+<tr>
+<th>Receipt / Customer</th>
+<th>Date</th>
+<th>Total</th>
+<th>Status</th>
+<th></th>
+</tr>
 </thead>
 <tbody id="dR"></tbody>
 </table>
 </div>
+
 <div id="dE" class="empty">No transactions yet. Create your first receipt.</div>
+
 </div>
 
 <button class="btn pri" onclick="show('new')">＋ Create receipt</button>
 <button class="btn" onclick="csv()">Export CSV backup</button>
+
 </section>
 
+
 <!-- NEW RECEIPT -->
+
 <section id="newPage" class="pg hidden">
+
 <h1>Create a receipt</h1>
 <p class="sub">Enter the sale details. Totals update automatically.</p>
 
@@ -532,27 +794,36 @@ body{background:#fff}
 <div class="st" style="margin-top:0">01 / Customer</div>
 
 <div class="grid">
+
 <div class="f">
 <label>CUSTOMER NAME *</label>
 <input id="cn" required placeholder="e.g. Kwame Mensah">
 </div>
+
 <div class="f">
 <label>PHONE</label>
 <input id="cp" placeholder="024 000 0000">
 </div>
+
 <div class="f full">
 <label>DELIVERY ADDRESS (OPTIONAL)</label>
 <input id="ca">
 </div>
+
 </div>
 
+
 <div class="st">02 / Items</div>
+
 <div id="items"></div>
-<button type="button" class="add" onclick="addItem()">＋ Add another item</button>
+
+<button type="button" class="add" id="addItemBtn">＋ Add another item</button>
+
 
 <div class="st">03 / Payment</div>
 
 <div class="grid">
+
 <div class="f">
 <label>DELIVERY FEE (GH₵)</label>
 <input type="number" id="delivery" min="0" step=".01" value="0">
@@ -582,8 +853,14 @@ body{background:#fff}
 <div class="f full">
 <label>PAYMENT STATUS *</label>
 <div class="pc">
-<label><input type="radio" name="ps" value="Paid"><span class="a">Paid</span></label>
-<label><input type="radio" name="ps" value="Unpaid"><span class="c">Unpaid</span></label>
+<label>
+<input type="radio" name="ps" value="Paid">
+<span class="a">Paid</span>
+</label>
+<label>
+<input type="radio" name="ps" value="Unpaid">
+<span class="c">Unpaid</span>
+</label>
 </div>
 </div>
 
@@ -591,7 +868,9 @@ body{background:#fff}
 <label>NOTES (OPTIONAL)</label>
 <textarea id="nt"></textarea>
 </div>
+
 </div>
+
 
 <div class="tots">
 <div class="tl"><span>Subtotal</span><b id="vSub">GH₵0.00</b></div>
@@ -600,26 +879,32 @@ body{background:#fff}
 </div>
 
 <div class="acts">
-<button type="button" class="btn" onclick="resetForm()">Clear</button>
+<button type="button" class="btn" id="clearBtn">Clear</button>
 <button type="submit" class="btn pri" id="saveBtn">Save receipt →</button>
 </div>
 
 </form>
 </section>
 
+
 <!-- TRANSACTIONS -->
+
 <section id="historyPage" class="pg hidden">
+
 <h1>Transactions</h1>
 <p class="sub">Find receipts and review payments.</p>
 
 <div class="panel">
+
 <div class="flt">
 <input id="q" placeholder="Search receipt, customer or phone…">
+
 <select id="sf">
 <option value="">All statuses</option>
 <option>Paid</option>
 <option>Unpaid</option>
 </select>
+
 <button class="btn" onclick="csv()">CSV ↓</button>
 <button class="btn" onclick="json()">Backup JSON ↓</button>
 </div>
@@ -640,12 +925,17 @@ body{background:#fff}
 <tbody id="hR"></tbody>
 </table>
 </div>
+
 <div id="hE" class="empty">No matching receipts.</div>
+
 </div>
 </section>
 
+
 <!-- REPORTS -->
+
 <section id="reportsPage" class="pg hidden">
+
 <h1>Sales reports</h1>
 <p class="sub">Summary of your saved receipts.</p>
 
@@ -657,24 +947,32 @@ body{background:#fff}
 </div>
 
 <div class="grid">
+
 <div class="panel">
 <b>Payment status</b>
 <div id="sB" style="margin-top:12px"></div>
 </div>
+
 <div class="panel">
 <b>Payment methods</b>
 <div id="mB" style="margin-top:12px"></div>
 </div>
+
 </div>
 </section>
 
+
 <!-- RECEIPT VIEW -->
+
 <section id="receiptPage" class="pg hidden">
+
 <div class="np" style="display:flex;gap:8px;margin-bottom:12px">
 <button class="btn" onclick="show('history')">Back</button>
 <button class="btn pri" onclick="window.print()">Print / Save PDF</button>
 </div>
+
 <div id="rc" class="rp"></div>
+
 </section>
 
 </div>
@@ -682,731 +980,1038 @@ body{background:#fff}
 
 <div id="toast" class="toast hidden"></div>
 
+
+<!-- FIREBASE -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+
 <script>
 
+/* FIREBASE CONFIGURATION */
+
 firebase.initializeApp({
-apiKey:"AIzaSyAYpuyiq0HpPvuCbmtBbMt8nm1YQ79w7tk",
-authDomain:"maungusreceipt.firebaseapp.com",
-projectId:"maungusreceipt",
-storageBucket:"maungusreceipt.firebasestorage.app",
-messagingSenderId:"841435446210",
-appId:"1:841435446210:web:829304b10c63e59b08745b"
+    apiKey:"AIzaSyAYpuyiq0HpPvuCbmtBbMt8nm1YQ79w7tk",
+    authDomain:"maungusreceipt.firebaseapp.com",
+    projectId:"maungusreceipt",
+    storageBucket:"maungusreceipt.firebasestorage.app",
+    messagingSenderId:"841435446210",
+    appId:"1:841435446210:web:829304b10c63e59b08745b"
 });
 
-const auth=firebase.auth(),db=firebase.firestore();
-const $=i=>document.getElementById(i);
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+const $=id=>document.getElementById(id);
 
 const money=n=>'GH₵'+Number(n||0).toLocaleString('en-GH',{
-minimumFractionDigits:2,
-maximumFractionDigits:2
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
 });
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
 }[c]));
 
 const dt=i=>new Date(i).toLocaleDateString('en-GB',{
-day:'2-digit',
-month:'short',
-year:'numeric'
+    day:'2-digit',
+    month:'short',
+    year:'numeric'
 });
 
-/* LEGACY PARTIALLY PAID RECORDS DISPLAY AS UNPAID */
 function cleanStatus(s){
-return s==='Paid'?'Paid':'Unpaid';
+    return s==='Paid'?'Paid':'Unpaid';
 }
 
 const pill=s=>{
-const status=cleanStatus(s);
-return `<span class="pill ${status}">${status}</span>`;
+    const status=cleanStatus(s);
+    return `<span class="pill ${status}">${status}</span>`;
 };
 
-let user=null,sales=[],tt;
+let user=null;
+let sales=[];
+let tt;
 
 const ref=()=>db.collection('users').doc(user.uid).collection('sales');
 
+
+/* NOTIFICATIONS */
+
 function note(m){
-const t=$('toast');
-t.textContent=m;
-t.classList.remove('hidden');
-clearTimeout(tt);
-tt=setTimeout(()=>t.classList.add('hidden'),3500);
+    const t=$('toast');
+    t.textContent=m;
+    t.classList.remove('hidden');
+
+    clearTimeout(tt);
+
+    tt=setTimeout(()=>{
+        t.classList.add('hidden');
+    },3500);
 }
+
+
+/* PAGE NAVIGATION */
 
 function show(p){
-if(!user)p='login';
 
-document.querySelectorAll('.pg').forEach(e=>e.classList.add('hidden'));
-$(p+'Page').classList.remove('hidden');
-$('shell').classList.toggle('hidden',p==='login');
+    if(!user)p='login';
 
-document.querySelectorAll('nav button').forEach(b=>
-b.classList.toggle('on',b.dataset.p===p)
-);
+    document.querySelectorAll('.pg').forEach(e=>
+        e.classList.add('hidden')
+    );
 
-if(p==='dashboard')rDash();
-if(p==='history')rHist();
-if(p==='reports')rRep();
+    $(p+'Page').classList.remove('hidden');
 
-scrollTo(0,0);
+    $('shell').classList.toggle('hidden',p==='login');
+
+    document.querySelectorAll('nav button').forEach(b=>
+        b.classList.toggle('on',b.dataset.p===p)
+    );
+
+    if(p==='dashboard')rDash();
+    if(p==='history')rHist();
+    if(p==='reports')rRep();
+
+    $('shell').querySelector('.wrap')?.scrollTo(0,0);
+    window.scrollTo(0,0);
 }
 
-document.querySelectorAll('nav button').forEach(b=>
-b.onclick=()=>show(b.dataset.p)
-);
+document.querySelectorAll('nav button').forEach(b=>{
+    b.onclick=()=>show(b.dataset.p);
+});
+
 
 /* AUTHENTICATION */
 
 $('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
 
-const b=e.target.querySelector('button');
-b.disabled=true;
+    e.preventDefault();
 
-try{
-await auth.signInWithEmailAndPassword(
-$('em').value.trim(),
-$('pw').value
-);
-}
-catch(err){
-note(/credential|password|user-not-found|invalid-email/.test(err.code||'')
-?'Incorrect email or password.'
-:err.message);
-}
+    const b=e.target.querySelector('button');
+    b.disabled=true;
+    b.textContent='SIGNING IN...';
 
-b.disabled=false;
+    try{
+        await auth.signInWithEmailAndPassword(
+            $('em').value.trim(),
+            $('pw').value
+        );
+    }
+    catch(err){
+
+        note(/credential|password|user-not-found|invalid-email/.test(err.code||'')
+            ?'Incorrect email or password.'
+            :err.message
+        );
+
+    }
+
+    b.disabled=false;
+    b.textContent='SIGN IN';
 });
 
 $('out').onclick=()=>auth.signOut();
 
+
+/* LOAD USER DATA */
+
 auth.onAuthStateChanged(async u=>{
-user=u;
 
-if(u){
-$('who').textContent=u.email;
+    user=u;
 
-try{
-const s=await ref().get();
+    if(u){
 
-sales=s.docs.map(d=>({...d.data(),id:d.id}))
-.sort((a,b)=>new Date(b.date)-new Date(a.date));
+        $('who').textContent=u.email;
 
-}
-catch(err){
-console.error(err);
-note('Could not load receipts: '+err.message);
-}
+        try{
 
-show('dashboard');
+            const s=await ref().get();
 
-}else{
-sales=[];
-$('pw').value='';
-show('login');
-}
+            sales=s.docs.map(d=>({...d.data(),id:d.id}))
+                .sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+        }
+        catch(err){
+
+            console.error(err);
+            note('Could not load receipts: '+err.message);
+
+        }
+
+        show('dashboard');
+
+    }else{
+
+        sales=[];
+        $('pw').value='';
+        show('login');
+
+    }
+
 });
+
 
 /* ITEM MANAGEMENT */
 
-const rows=()=>[...document.querySelectorAll('.ir')];
+const rows=()=>[...document.querySelectorAll('#items .ir')];
+
+
+/* ADD ITEM CARD */
 
 function addItem(){
 
-const r=document.createElement('div');
-r.className='ir';
+    const r=document.createElement('div');
 
-r.innerHTML=`
-<div class="item-heading">
-<span>ITEM DETAILS</span>
-<button type="button" class="x">Remove</button>
-</div>
+    r.className='ir';
 
-<div class="field full">
-<label>ITEM NAME</label>
-<input class="n" placeholder="e.g. Polo shirt" required>
-</div>
+    r.innerHTML=`
 
-<div class="field">
-<label>COLOUR</label>
-<input class="c" placeholder="e.g. Black">
-</div>
+        <div class="item-heading">
 
-<div class="field">
-<label>SIZE</label>
-<select class="sz" aria-label="Clothing size">
-<option value="">Select size</option>
-<option value="L">L</option>
-<option value="XL">XL</option>
-<option value="XXL">XXL</option>
-</select>
-</div>
+            <span>
+                <span class="number"></span>
+                ITEM DETAILS
+            </span>
 
-<div class="field">
-<label>QUANTITY</label>
-<input class="q" type="number" min="1" value="1">
-</div>
+            <button type="button" class="x">Remove</button>
 
-<div class="field">
-<label>UNIT PRICE (GH₵)</label>
-<input class="p" type="number" min="0" step=".01" placeholder="0.00">
-</div>
+        </div>
 
-<div class="field full">
-<label>ITEM SUBTOTAL</label>
-<input class="lt" type="text" value="GH₵0.00" readonly>
-</div>
-`;
+        <div class="field full">
+            <label>ITEM NAME *</label>
+            <input class="n" placeholder="e.g. Polo shirt" required>
+        </div>
 
-r.addEventListener('input',calc);
-r.addEventListener('change',calc);
+        <div class="field">
+            <label>COLOUR</label>
+            <input class="c" placeholder="e.g. Black">
+        </div>
 
-r.querySelector('.x').onclick=()=>{
-r.remove();
-if(!rows().length)addItem();
-calc();
-};
+        <div class="field">
+            <label>SIZE</label>
+            <select class="sz">
+                <option value="">Select size</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+                <option value="XXXL">XXXL</option>
+                <option value="Free Size">Free Size</option>
+            </select>
+        </div>
 
-$('items').appendChild(r);
-calc();
+        <div class="field">
+            <label>QUANTITY *</label>
+            <input class="q" type="number" min="1" step="1" value="1" required>
+        </div>
+
+        <div class="field">
+            <label>UNIT PRICE (GH₵) *</label>
+            <input class="p" type="number" min="0" step=".01" placeholder="0.00" required>
+        </div>
+
+        <div class="field full">
+            <label>ITEM SUBTOTAL</label>
+            <input class="lt" type="text" value="GH₵0.00" readonly>
+        </div>
+
+    `;
+
+
+    /* LIVE CALCULATIONS */
+
+    r.addEventListener('input',calc);
+    r.addEventListener('change',calc);
+
+
+    /* WORKING REMOVE BUTTON */
+
+    r.querySelector('.x').addEventListener('click',()=>{
+
+        const itemName=r.querySelector('.n').value.trim();
+
+        if(itemName){
+
+            if(!confirm('Remove '+itemName+' from this receipt?')){
+                return;
+            }
+
+        }
+
+        // Remove this exact card and its entered information.
+        r.remove();
+
+        updateItemNumbers();
+        calc();
+
+        note('Item removed from receipt.');
+
+    });
+
+
+    $('items').appendChild(r);
+
+    updateItemNumbers();
+    calc();
+
+    r.querySelector('.n').focus();
 }
+
+
+/* UPDATE ITEM NUMBERS */
+
+function updateItemNumbers(){
+
+    rows().forEach((r,index)=>{
+
+        r.querySelector('.number').textContent=
+            String(index+1).padStart(2,'0')+' / ';
+
+    });
+
+}
+
 
 /* COLLECT ITEM DETAILS */
 
 function items(){
 
-return rows().map(r=>{
+    return rows().map(r=>{
 
-const q=+r.querySelector('.q').value;
-const p=+r.querySelector('.p').value;
+        const q=Number(r.querySelector('.q').value);
+        const p=Number(r.querySelector('.p').value);
 
-return{
-name:r.querySelector('.n').value.trim(),
-colorName:r.querySelector('.c').value.trim(),
-size:r.querySelector('.sz').value,
-quantity:q,
-unitPrice:p,
-lineTotal:Math.round(q*p*100)/100
-};
+        return{
 
-}).filter(i=>i.name&&i.quantity>0&&i.unitPrice>=0);
+            name:r.querySelector('.n').value.trim(),
+
+            colorName:r.querySelector('.c').value.trim(),
+
+            size:r.querySelector('.sz').value,
+
+            quantity:q,
+
+            unitPrice:p,
+
+            lineTotal:Math.round(q*p*100)/100
+
+        };
+
+    }).filter(i=>
+        i.name &&
+        Number.isInteger(i.quantity) &&
+        i.quantity>0 &&
+        Number.isFinite(i.unitPrice) &&
+        i.unitPrice>=0
+    );
+
 }
+
 
 /* TOTAL CALCULATIONS */
 
 function tot(it=items()){
 
-const subtotal=Math.round(
-it.reduce((a,i)=>a+i.lineTotal,0)*100
-)/100;
+    const subtotal=Math.round(
+        it.reduce((a,i)=>a+i.lineTotal,0)*100
+    )/100;
 
-const delivery=Math.max(0,+$('delivery').value||0);
-const discount=Math.max(0,+$('discount').value||0);
+    const delivery=Math.max(0,Number($('delivery').value)||0);
 
-const total=Math.max(0,
-Math.round((subtotal+delivery-discount)*100)/100
-);
+    const discount=Math.max(0,Number($('discount').value)||0);
 
-const paid=Math.max(0,+$('paid').value||0);
+    const total=Math.max(0,
+        Math.round((subtotal+delivery-discount)*100)/100
+    );
 
-return{
-subtotal,
-delivery,
-discount,
-total,
-paid,
-balance:Math.max(0,Math.round((total-paid)*100)/100)
-};
+    const paid=Math.max(0,Number($('paid').value)||0);
+
+    return{
+
+        subtotal,
+        delivery,
+        discount,
+        total,
+        paid,
+
+        balance:Math.max(0,
+            Math.round((total-paid)*100)/100
+        )
+
+    };
+
 }
+
+
+/* RECALCULATE EVERYTHING */
 
 function calc(){
 
-rows().forEach(r=>{
-r.querySelector('.lt').value=money(
-(+r.querySelector('.q').value||0)*
-(+r.querySelector('.p').value||0)
-);
-});
+    rows().forEach(r=>{
 
-const t=tot();
+        const q=Number(r.querySelector('.q').value)||0;
+        const p=Number(r.querySelector('.p').value)||0;
 
-$('vSub').textContent=money(t.subtotal);
-$('vTotal').textContent=money(t.total);
-$('vBal').textContent=money(t.balance);
+        r.querySelector('.lt').value=money(q*p);
+
+    });
+
+    const t=tot();
+
+    $('vSub').textContent=money(t.subtotal);
+    $('vTotal').textContent=money(t.total);
+    $('vBal').textContent=money(t.balance);
+
 }
 
-['delivery','discount','paid'].forEach(i=>
-$(i).addEventListener('input',calc)
+['delivery','discount','paid'].forEach(id=>
+    $(id).addEventListener('input',calc)
 );
+
+
+/* CLEAR FORM */
 
 function resetForm(){
-$('saleForm').reset();
-$('items').innerHTML='';
-addItem();
+
+    $('saleForm').reset();
+
+    $('items').innerHTML='';
+
+    addItem();
+
+    $('vSub').textContent=money(0);
+    $('vTotal').textContent=money(0);
+    $('vBal').textContent=money(0);
+
+    document.querySelectorAll('input[name="ps"]').forEach(r=>
+        r.checked=false
+    );
+
 }
+
+$('clearBtn').onclick=()=>{
+
+    if(!confirm('Clear all receipt information?')){
+        return;
+    }
+
+    resetForm();
+    note('Receipt form cleared.');
+
+};
+
 
 /* RECEIPT NUMBER */
 
 function rno(){
 
-const n=new Date();
+    const n=new Date();
 
-const d=String(n.getFullYear()).slice(-2)+
-String(n.getMonth()+1).padStart(2,'0')+
-String(n.getDate()).padStart(2,'0');
+    const d=String(n.getFullYear()).slice(-2)+
+        String(n.getMonth()+1).padStart(2,'0')+
+        String(n.getDate()).padStart(2,'0');
 
-let x;
+    let x;
 
-do{
-x='MNG-'+d+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    do{
+
+        x='MNG-'+d+'-'+Math.random()
+            .toString(36).slice(2,7).toUpperCase();
+
+    }while(sales.some(s=>s.receiptNumber===x));
+
+    return x;
+
 }
-while(sales.some(s=>s.receiptNumber===x));
 
-return x;
-}
 
 /* SAVE RECEIPT */
 
 $('saleForm').addEventListener('submit',async e=>{
 
-e.preventDefault();
+    e.preventDefault();
 
-const it=items();
+    const it=items();
 
-if(!it.length)
-return note('Add at least one item with name, quantity and price.');
+    if(!it.length){
 
-const t=tot(it);
-const ps=document.querySelector('input[name=ps]:checked');
+        return note('Add at least one complete item with a name, quantity and price.');
 
-if(!ps)
-return note('Choose a payment status.');
+    }
 
-if(t.paid>t.total)
-return note('Amount received cannot exceed the total due.');
+    // Check all item cards before saving.
+    for(const r of rows()){
 
-const sale={
-receiptNumber:rno(),
-date:new Date().toISOString(),
+        const name=r.querySelector('.n').value.trim();
+        const q=Number(r.querySelector('.q').value);
+        const p=r.querySelector('.p').value;
 
-customerName:$('cn').value.trim(),
-customerPhone:$('cp').value.trim(),
-customerAddress:$('ca').value.trim(),
+        if(!name || !Number.isInteger(q) || q<1 || p==='' || !Number.isFinite(Number(p)) || Number(p)<0){
 
-items:it,
-...t,
+            return note('Complete all item details or remove the unfinished item.');
 
-paymentMethod:$('pm').value,
-paymentStatus:cleanStatus(ps.value),
-notes:$('nt').value.trim()
-};
+        }
 
-if(!sale.customerName)
-return note('Enter the customer name.');
+    }
 
-$('saveBtn').disabled=true;
+    const t=tot(it);
 
-try{
+    const ps=document.querySelector('input[name=ps]:checked');
 
-const d=ref().doc();
+    if(!ps){
+        return note('Choose a payment status.');
+    }
 
-await d.set(sale);
+    if(t.paid>t.total){
+        return note('Amount received cannot exceed the total due.');
+    }
 
-sale.id=d.id;
-sales.unshift(sale);
+    if(t.delivery<0 || t.discount<0 || t.paid<0){
+        return note('Payment amounts cannot be negative.');
+    }
 
-resetForm();
-openR(sale.id);
-note('Receipt saved.');
+    const sale={
 
-}
-catch(err){
-console.error(err);
-note('Not saved: '+err.message);
-}
+        receiptNumber:rno(),
 
-$('saveBtn').disabled=false;
+        date:new Date().toISOString(),
+
+        customerName:$('cn').value.trim(),
+
+        customerPhone:$('cp').value.trim(),
+
+        customerAddress:$('ca').value.trim(),
+
+        items:it,
+
+        ...t,
+
+        paymentMethod:$('pm').value,
+
+        paymentStatus:cleanStatus(ps.value),
+
+        notes:$('nt').value.trim()
+
+    };
+
+    if(!sale.customerName){
+        return note('Enter the customer name.');
+    }
+
+    $('saveBtn').disabled=true;
+    $('saveBtn').textContent='Saving...';
+
+    try{
+
+        const d=ref().doc();
+
+        await d.set(sale);
+
+        sale.id=d.id;
+
+        sales.unshift(sale);
+
+        resetForm();
+
+        openR(sale.id);
+
+        note('Receipt saved successfully.');
+
+    }
+    catch(err){
+
+        console.error(err);
+
+        note('Not saved: '+err.message);
+
+    }
+
+    $('saveBtn').disabled=false;
+    $('saveBtn').textContent='Save receipt →';
 
 });
 
-/* TRANSACTION VIEWS */
+
+/* TRANSACTION ROWS */
 
 const row=s=>`
+
 <td>
-<b>${esc(s.receiptNumber)}</b>
-<br>
-<small style="color:#77736E">
-${esc(s.customerName)}${s.customerPhone?' · '+esc(s.customerPhone):''}
-</small>
+    <b>${esc(s.receiptNumber)}</b>
+    <br>
+    <small style="color:#77736E">
+        ${esc(s.customerName)}
+        ${s.customerPhone?' · '+esc(s.customerPhone):''}
+    </small>
 </td>
+
 <td>${dt(s.date)}</td>
+
 `;
 
 const acts=s=>`
+
 <button class="lk" onclick="openR('${s.id}')">View / Print</button>
-<button class="lk" style="color:#AE3232" onclick="del('${s.id}')">Delete</button>
+
+<button class="lk" style="color:#AE3232"
+    onclick="del('${s.id}')">Delete</button>
+
 `;
+
+
+/* DASHBOARD */
 
 function rDash(){
 
-const T=sales.reduce((a,s)=>a+(s.total||0),0);
-const P=sales.reduce((a,s)=>a+(s.paid||0),0);
-const B=sales.reduce((a,s)=>a+(s.balance||0),0);
+    const T=sales.reduce((a,s)=>a+(s.total||0),0);
 
-$('dS').textContent=money(T);
-$('dP').textContent=money(P);
-$('dB').textContent=money(B);
-$('dC').textContent=sales.length;
+    const P=sales.reduce((a,s)=>a+(s.paid||0),0);
 
-$('dR').innerHTML=sales.slice(0,5).map(s=>
-`<tr>${row(s)}
-<td><b>${money(s.total)}</b></td>
-<td>${pill(s.paymentStatus)}</td>
-<td>${acts(s)}</td>
-</tr>`
-).join('');
+    const B=sales.reduce((a,s)=>a+(s.balance||0),0);
 
-$('dE').classList.toggle('hidden',sales.length>0);
+    $('dS').textContent=money(T);
+    $('dP').textContent=money(P);
+    $('dB').textContent=money(B);
+    $('dC').textContent=sales.length;
+
+    $('dR').innerHTML=sales.slice(0,5).map(s=>`
+
+        <tr>
+            ${row(s)}
+            <td><b>${money(s.total)}</b></td>
+            <td>${pill(s.paymentStatus)}</td>
+            <td>${acts(s)}</td>
+        </tr>
+
+    `).join('');
+
+    $('dE').classList.toggle('hidden',sales.length>0);
+
 }
+
+
+/* TRANSACTIONS */
 
 function rHist(){
 
-const q=$('q').value.toLowerCase().trim();
-const f=$('sf').value;
+    const q=$('q').value.toLowerCase().trim();
 
-const l=sales.filter(s=>
-(!q||[s.receiptNumber,s.customerName,s.customerPhone]
-.join(' ').toLowerCase().includes(q))
-&&(!f||cleanStatus(s.paymentStatus)===f)
-);
+    const f=$('sf').value;
 
-$('hR').innerHTML=l.map(s=>
-`<tr>${row(s)}
-<td>${money(s.total)}</td>
-<td>${money(s.paid)}</td>
-<td>${money(s.balance)}</td>
-<td>${pill(s.paymentStatus)}</td>
-<td>${acts(s)}</td>
-</tr>`
-).join('');
+    const l=sales.filter(s=>
 
-$('hE').classList.toggle('hidden',l.length>0);
+        (!q||[
+            s.receiptNumber,
+            s.customerName,
+            s.customerPhone
+        ].join(' ').toLowerCase().includes(q))
+
+        &&(!f||cleanStatus(s.paymentStatus)===f)
+
+    );
+
+    $('hR').innerHTML=l.map(s=>`
+
+        <tr>
+            ${row(s)}
+            <td>${money(s.total)}</td>
+            <td>${money(s.paid)}</td>
+            <td>${money(s.balance)}</td>
+            <td>${pill(s.paymentStatus)}</td>
+            <td>${acts(s)}</td>
+        </tr>
+
+    `).join('');
+
+    $('hE').classList.toggle('hidden',l.length>0);
+
 }
 
 $('q').addEventListener('input',rHist);
 $('sf').addEventListener('change',rHist);
 
+
 /* REPORTS */
 
 function rRep(){
 
-const T=sales.reduce((a,s)=>a+(s.total||0),0);
-const P=sales.reduce((a,s)=>a+(s.paid||0),0);
-const B=sales.reduce((a,s)=>a+(s.balance||0),0);
+    const T=sales.reduce((a,s)=>a+(s.total||0),0);
 
-$('rS').textContent=money(T);
-$('rP').textContent=money(P);
-$('rB').textContent=money(B);
-$('rA').textContent=money(sales.length?T/sales.length:0);
+    const P=sales.reduce((a,s)=>a+(s.paid||0),0);
 
-$('sB').innerHTML=['Paid','Unpaid'].map(k=>{
+    const B=sales.reduce((a,s)=>a+(s.balance||0),0);
 
-const c=sales.filter(s=>cleanStatus(s.paymentStatus)===k).length;
-const p=sales.length?c/sales.length*100:0;
+    $('rS').textContent=money(T);
+    $('rP').textContent=money(P);
+    $('rB').textContent=money(B);
 
-return`
-<div class="bl">
-<span>${k}</span>
-<b>${c} (${p.toFixed(0)}%)</b>
-</div>
-<div class="bar"><i style="width:${p}%"></i></div>
-`;
+    $('rA').textContent=money(
+        sales.length?T/sales.length:0
+    );
 
-}).join('');
 
-const ms=[...new Set(sales.map(s=>s.paymentMethod))];
+    $('sB').innerHTML=['Paid','Unpaid'].map(k=>{
 
-const am=m=>sales.filter(s=>s.paymentMethod===m)
-.reduce((a,s)=>a+(s.paid||0),0);
+        const c=sales.filter(s=>
+            cleanStatus(s.paymentStatus)===k
+        ).length;
 
-const mx=Math.max(1,...ms.map(am));
+        const p=sales.length?c/sales.length*100:0;
 
-$('mB').innerHTML=ms.length
-?ms.map(m=>`
-<div class="bl">
-<span>${esc(m)}</span>
-<b>${money(am(m))}</b>
-</div>
-<div class="bar"><i style="width:${am(m)/mx*100}%"></i></div>
-`).join('')
-:'<div class="empty">Appears after receipts are saved.</div>';
+        return`
+
+            <div class="bl">
+                <span>${k}</span>
+                <b>${c} (${p.toFixed(0)}%)</b>
+            </div>
+
+            <div class="bar">
+                <i style="width:${p}%"></i>
+            </div>
+
+        `;
+
+    }).join('');
+
+
+    const ms=[...new Set(sales.map(s=>s.paymentMethod))];
+
+    const am=m=>sales.filter(s=>
+        s.paymentMethod===m
+    ).reduce((a,s)=>a+(s.paid||0),0);
+
+    const mx=Math.max(1,...ms.map(am));
+
+    $('mB').innerHTML=ms.length
+
+        ?ms.map(m=>`
+
+            <div class="bl">
+                <span>${esc(m)}</span>
+                <b>${money(am(m))}</b>
+            </div>
+
+            <div class="bar">
+                <i style="width:${am(m)/mx*100}%"></i>
+            </div>
+
+        `).join('')
+
+        :'<div class="empty">Appears after receipts are saved.</div>';
 
 }
 
-/* RECEIPT DISPLAY AND PRINTING */
+
+/* RECEIPT DISPLAY */
 
 function openR(id){
 
-const s=sales.find(x=>x.id===id);
+    const s=sales.find(x=>x.id===id);
 
-if(!s)return note('Receipt not found.');
+    if(!s){
+        return note('Receipt not found.');
+    }
 
-const status=cleanStatus(s.paymentStatus);
-const col=status==='Paid'?'#13734D':'#AE3232';
+    const status=cleanStatus(s.paymentStatus);
 
-$('rc').innerHTML=`
+    const col=status==='Paid'?'#13734D':'#AE3232';
 
-<div class="rh">
-<img src="logo-mark-clean.png" alt="">
-<div>
-<h2 style="margin:0">MAUNGU</h2>
-<small style="color:#777">Maungu's Couture and Trade · Men's Fashion · Ghana</small>
-</div>
-</div>
+    $('rc').innerHTML=`
 
-<div class="rm">
+        <div class="rh">
 
-<div>
-<b>RECEIPT</b>
-<br><br>
-<b>${esc(s.receiptNumber)}</b>
-<br>
-<span style="color:#777">${dt(s.date)}</span>
-</div>
+            <img src="logo-mark-clean.png" alt="Maungu">
 
-<div style="text-align:right">
-<b>CUSTOMER</b>
-<br><br>
-${esc(s.customerName)}
-<br>
-${esc(s.customerPhone)}
-<br>
-${esc(s.customerAddress)}
-</div>
+            <div>
+                <h2 style="margin:0">MAUNGU</h2>
+                <small style="color:#777">
+                    Maungu's Couture and Trade · Men's Fashion · Ghana
+                </small>
+            </div>
 
-</div>
+        </div>
 
-<div class="tw">
-<table>
 
-<thead>
-<tr>
-<th>Item</th>
-<th>Colour</th>
-<th>Size</th>
-<th>Qty</th>
-<th>Unit price</th>
-<th>Amount</th>
-</tr>
-</thead>
+        <div class="rm">
 
-<tbody>
+            <div>
+                <b>RECEIPT</b>
+                <br><br>
+                <b>${esc(s.receiptNumber)}</b>
+                <br>
+                <span style="color:#777">${dt(s.date)}</span>
+            </div>
 
-${(s.items||[]).map(i=>`
+            <div style="text-align:right">
+                <b>CUSTOMER</b>
+                <br><br>
+                ${esc(s.customerName)}
+                <br>
+                ${esc(s.customerPhone)}
+                <br>
+                ${esc(s.customerAddress)}
+            </div>
 
-<tr>
-<td><b>${esc(i.name)}</b></td>
-<td>${esc(i.colorName||'—')}</td>
-<td><b>${esc(i.size||'—')}</b></td>
-<td>${i.quantity}</td>
-<td>${money(i.unitPrice)}</td>
-<td>${money(i.lineTotal)}</td>
-</tr>
+        </div>
 
-`).join('')}
 
-</tbody>
-</table>
-</div>
+        <div class="tw">
 
-<div class="rt">
+            <table>
 
-<div class="tl">
-<span>Subtotal</span>
-<b>${money(s.subtotal)}</b>
-</div>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Colour</th>
+                        <th>Size</th>
+                        <th>Qty</th>
+                        <th>Unit price</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
 
-<div class="tl">
-<span>Delivery</span>
-<b>${money(s.delivery)}</b>
-</div>
+                <tbody>
 
-<div class="tl">
-<span>Discount</span>
-<b>− ${money(s.discount)}</b>
-</div>
+                    ${(s.items||[]).map(i=>`
 
-<div class="tl big">
-<span>Total</span>
-<b>${money(s.total)}</b>
-</div>
+                        <tr>
+                            <td><b>${esc(i.name)}</b></td>
+                            <td>${esc(i.colorName||'—')}</td>
+                            <td>${esc(i.size||'—')}</td>
+                            <td>${i.quantity}</td>
+                            <td>${money(i.unitPrice)}</td>
+                            <td>${money(i.lineTotal)}</td>
+                        </tr>
 
-<div class="tl">
-<span>Amount received</span>
-<b>${money(s.paid)}</b>
-</div>
+                    `).join('')}
 
-<div class="tl">
-<span>Balance</span>
-<b>${money(s.balance)}</b>
-</div>
+                </tbody>
 
-</div>
+            </table>
 
-<p style="font-size:12px;line-height:1.8">
-<b>Payment method:</b> ${esc(s.paymentMethod)}
-<br>
-<b>Status:</b>
-<b style="color:${col}">${status}</b>
-${s.notes?'<br><b>Notes:</b> '+esc(s.notes):''}
-</p>
+        </div>
 
-<div class="th">
-<b>Thank you for shopping with Maungu.</b>
-<br>
-Style that speaks for you.
-</div>
 
-`;
+        <div class="rt">
 
-show('receipt');
+            <div class="tl">
+                <span>Subtotal</span>
+                <b>${money(s.subtotal)}</b>
+            </div>
+
+            <div class="tl">
+                <span>Delivery</span>
+                <b>${money(s.delivery)}</b>
+            </div>
+
+            <div class="tl">
+                <span>Discount</span>
+                <b>− ${money(s.discount)}</b>
+            </div>
+
+            <div class="tl big">
+                <span>Total</span>
+                <b>${money(s.total)}</b>
+            </div>
+
+            <div class="tl">
+                <span>Amount received</span>
+                <b>${money(s.paid)}</b>
+            </div>
+
+            <div class="tl">
+                <span>Balance</span>
+                <b>${money(s.balance)}</b>
+            </div>
+
+        </div>
+
+
+        <p style="font-size:12px;line-height:1.8">
+
+            <b>Payment method:</b> ${esc(s.paymentMethod)}
+
+            <br>
+
+            <b>Status:</b>
+            <b style="color:${col}">${status}</b>
+
+            ${s.notes?'<br><b>Notes:</b> '+esc(s.notes):''}
+
+        </p>
+
+
+        <div class="th">
+            <b>Thank you for shopping with Maungu.</b>
+            <br>
+            Style that speaks for you.
+        </div>
+
+    `;
+
+    show('receipt');
 
 }
 
-/* DELETE RECEIPT */
+
+/* DELETE SAVED RECEIPT */
 
 async function del(id){
 
-const s=sales.find(x=>x.id===id);
+    const s=sales.find(x=>x.id===id);
 
-if(!s||!confirm('Delete receipt '+s.receiptNumber+'? This cannot be undone.'))
-return;
+    if(!s||!confirm(
+        'Delete receipt '+s.receiptNumber+'? This cannot be undone.'
+    )){
+        return;
+    }
 
-try{
+    try{
 
-await ref().doc(id).delete();
+        await ref().doc(id).delete();
 
-sales=sales.filter(x=>x.id!==id);
+        sales=sales.filter(x=>x.id!==id);
 
-rDash();
-rHist();
+        rDash();
+        rHist();
+        rRep();
 
-note('Receipt deleted.');
+        note('Receipt deleted.');
+
+    }
+    catch(err){
+
+        note('Could not delete: '+err.message);
+
+    }
 
 }
-catch(err){
-note('Could not delete: '+err.message);
-}
 
-}
 
-/* EXPORT FILES */
+/* DOWNLOAD FILES */
 
 function dl(n,c,t){
 
-const a=document.createElement('a');
+    const a=document.createElement('a');
 
-a.href=URL.createObjectURL(
-new Blob([c],{type:t})
-);
+    const url=URL.createObjectURL(
+        new Blob([c],{type:t})
+    );
 
-a.download=n;
-a.click();
+    a.href=url;
+    a.download=n;
+    a.click();
 
-setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 }
+
 
 /* CSV BACKUP */
 
 function csv(){
 
-const r=[[
-'Receipt',
-'Date',
-'Customer',
-'Phone',
-'Address',
-'Subtotal',
-'Delivery',
-'Discount',
-'Total',
-'Paid',
-'Balance',
-'Method',
-'Status',
-'Items'
-]];
+    const r=[[
+        'Receipt','Date','Customer','Phone','Address',
+        'Subtotal','Delivery','Discount','Total','Paid',
+        'Balance','Method','Status','Items'
+    ]];
 
-sales.forEach(s=>{
+    sales.forEach(s=>{
 
-r.push([
-s.receiptNumber,
-dt(s.date),
-s.customerName,
-s.customerPhone,
-s.customerAddress,
-s.subtotal,
-s.delivery,
-s.discount,
-s.total,
-s.paid,
-s.balance,
-s.paymentMethod,
-cleanStatus(s.paymentStatus),
+        r.push([
 
-(s.items||[]).map(i=>
-i.name+
-' ('+(i.colorName||'No colour')+') '+
-'['+(i.size||'No size')+'] x'+
-i.quantity
-).join('; ')
+            s.receiptNumber,
+            dt(s.date),
+            s.customerName,
+            s.customerPhone,
+            s.customerAddress,
+            s.subtotal,
+            s.delivery,
+            s.discount,
+            s.total,
+            s.paid,
+            s.balance,
+            s.paymentMethod,
+            cleanStatus(s.paymentStatus),
 
-]);
+            (s.items||[]).map(i=>
+                i.name+
+                ' ('+(i.colorName||'No colour')+') '+
+                '['+(i.size||'No size')+'] x'+
+                i.quantity
+            ).join('; ')
 
-});
+        ]);
 
-dl(
-'maungu-receipts.csv',
-'\ufeff'+r.map(x=>
-x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
-).join('\r\n'),
-'text/csv;charset=utf-8;'
-);
+    });
 
-/* END CSV */
+    dl(
+        'maungu-receipts.csv',
+
+        '\ufeff'+r.map(x=>
+            x.map(v=>
+                '"'+String(v??'').replace(/"/g,'""')+'"'
+            ).join(',')
+        ).join('\r\n'),
+
+        'text/csv;charset=utf-8;'
+    );
 
 }
+
 
 /* JSON BACKUP */
 
 function json(){
 
-const backup=sales.map(s=>({
-...s,
-paymentStatus:cleanStatus(s.paymentStatus)
-}));
+    const backup=sales.map(s=>({
+        ...s,
+        paymentStatus:cleanStatus(s.paymentStatus)
+    }));
 
-dl(
-'maungu-backup.json',
-JSON.stringify(backup,null,2),
-'application/json'
-);
+    dl(
+        'maungu-backup.json',
+        JSON.stringify(backup,null,2),
+        'application/json'
+    );
 
 }
 
-/* INITIAL ITEM ROW */
+
+/* INITIALISE */
+
+$('addItemBtn').addEventListener('click',addItem);
 
 addItem();
 
+
+/* PWA SERVICE WORKER REGISTRATION */
+
+if('serviceWorker' in navigator){
+
+    window.addEventListener('load',()=>{
+
+        navigator.serviceWorker.register('./sw.js')
+            .then(reg=>{
+                console.log('Maungu app registered:',reg.scope);
+            })
+            .catch(err=>{
+                console.error('PWA registration error:',err);
+            });
+
+    });
+
+}
+
 </script>
+
 </body>
 </html>
