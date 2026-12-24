@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Maungu Receipt Manager",
+  "short_name": "Maungu",
+  "description": "Maungu's Couture and Trade - Sales and Receipt Management",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F5F2",
+  "theme_color": "#17110B",
+  "icons": [
+    {
+      "src": "./logo-mark-clean.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
