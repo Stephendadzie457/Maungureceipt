@@ -1,2017 +1,771 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maungu | Receipt Manager</title>
-
-<meta name="theme-color" content="#17110B">
-<meta name="description" content="Maungu's Couture and Trade - Receipt and Sales Manager">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Maungu">
-
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./logo-mark-clean.png">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root {
-    --o:#F85C05;
-    --d:#17110B;
-    --bg:#F6F5F2;
-    --m:#77736E;
-    --l:#E9E5DF;
-    --g:#13734D;
-    --r:#AE3232;
+  --orange:#F85C05; --yellow:#FFC93C; --dark:#17110B;
+  --bg:#F6F5F2; --white:#fff; --muted:#77736E;
+  --line:#E9E5DF; --green:#17865B; --red:#C33D3D;
 }
-
 * {box-sizing:border-box}
 
-html {
-    width:100%;
-    min-height:100%;
-    overscroll-behavior:none;
-}
-
-body {
-    margin:0;
-    width:100%;
-    min-height:100vh;
-    min-height:100dvh;
-    background:var(--bg);
-    color:var(--d);
-    font:14px system-ui,Arial,sans-serif;
-    overflow-x:hidden;
-    -webkit-tap-highlight-color:transparent;
-}
-
+body {margin:0;background:var(--bg);color:var(--dark);font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif}
 button,input,select,textarea {font:inherit}
-button {cursor:pointer;touch-action:manipulation}
-.hidden {display:none!important}
-
-/* APPLICATION SHELL */
-
-#shell:not(.hidden) {
-    display:flex;
-    flex-direction:column;
-    width:100%;
-    height:100vh;
-    height:100dvh;
-    min-height:0;
-    overflow:hidden;
-}
-
-.top {
-    background:var(--d);
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:10px 14px;
-    padding-top:max(10px,env(safe-area-inset-top));
-    gap:8px;
-    flex-shrink:0;
-}
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    font-weight:800;
-}
-
-.brand img {
-    width:34px;
-    height:34px;
-    border-radius:9px;
-    background:var(--o);
-    object-fit:contain;
-}
-
-.who {
-    font-size:11px;
-    color:#C9C4BD;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    min-width:0;
-}
-
-nav {
-    display:flex;
-    gap:4px;
-    overflow-x:auto;
-    background:#30271F;
-    padding:6px 10px;
-    flex-shrink:0;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-}
-
-nav::-webkit-scrollbar {display:none}
-
-nav button {
-    border:0;
-    background:none;
-    color:#C9C4BD;
-    padding:9px 13px;
-    border-radius:8px;
-    font-weight:600;
-    white-space:nowrap;
-    min-height:40px;
-}
-
-nav button.on {
-    background:var(--o);
-    color:#fff;
-}
-
-/* SCROLLABLE CONTENT */
-
-.wrap {
-    width:100%;
-    max-width:1050px;
-    margin:auto;
-    padding:16px;
-}
-
-#shell > .wrap {
-    flex:1;
-    width:100%;
-    max-width:100%;
-    min-height:0;
-    margin:0;
-    padding:16px;
-    padding-left:max(16px,env(safe-area-inset-left));
-    padding-right:max(16px,env(safe-area-inset-right));
-    padding-bottom:max(24px,env(safe-area-inset-bottom));
-    overflow-y:auto;
-    overflow-x:hidden;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-}
-
-h1 {font-size:22px;margin:4px 0}
-.sub {color:var(--m);margin:0 0 16px;font-size:12px}
-
-.btn {
-    border:1px solid var(--l);
-    background:#fff;
-    color:var(--d);
-    border-radius:9px;
-    padding:10px 14px;
-    font-weight:700;
-    font-size:12px;
-    min-height:40px;
-}
-
-.btn:disabled {
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-.pri {
-    background:var(--o);
-    border-color:var(--o);
-    color:#fff;
-}
-
-.panel {
-    background:#fff;
-    border:1px solid var(--l);
-    border-radius:13px;
-    padding:16px;
-    margin-bottom:16px;
-}
-
-.stats {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-    margin-bottom:16px;
-}
-
-.stat {
-    background:#fff;
-    border:1px solid var(--l);
-    border-radius:13px;
-    padding:14px;
-    min-width:0;
-}
-
-.stat small {color:var(--m)}
-.stat b {
-    display:block;
-    font-size:20px;
-    margin-top:8px;
-    overflow-wrap:anywhere;
-}
-
-.tw {
-    max-width:100%;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-}
-
-table {
-    border-collapse:collapse;
-    width:100%;
-    font-size:12px;
-}
-
-th {
-    font-size:10px;
-    text-transform:uppercase;
-    color:var(--m);
-    text-align:left;
-    background:#FAF9F7;
-}
-
-th,td {
-    padding:11px 9px;
-    border-bottom:1px solid #F0EDE8;
-    white-space:nowrap;
-}
-
-.pill {
-    padding:5px 9px;
-    border-radius:20px;
-    font-size:10px;
-    font-weight:700;
-}
-
-.Paid {background:#E2F5EC;color:var(--g)}
-.Unpaid {background:#FBE8E7;color:var(--r)}
-
-.empty {
-    text-align:center;
-    color:var(--m);
-    padding:28px;
-}
-
-.lk {
-    border:0;
-    background:none;
-    color:var(--o);
-    font-weight:700;
-    font-size:12px;
-    padding:7px;
-}
-
-.grid {
-    display:grid;
-    grid-template-columns:1fr;
-    gap:12px;
-}
-
-.f {
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    min-width:0;
-}
-
-.f label {
-    font-size:11px;
-    font-weight:700;
-}
-
-input,select,textarea {
-    width:100%;
-    min-width:0;
-    border:1px solid #DED9D1;
-    border-radius:8px;
-    padding:11px;
-    background:#fff;
-    color:var(--d);
-    font-size:16px;
-}
-
-input:focus,select:focus,textarea:focus {
-    outline:0;
-    border-color:var(--o);
-}
-
-textarea {resize:vertical;min-height:75px}
+button {cursor:pointer}
+.app {display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+.sidebar {background:var(--dark);color:white;padding:26px 17px;display:flex;flex-direction:column;gap:28px}
+.brand {display:flex;align-items:center;gap:11px;padding:0 8px}
+.brand-mark {width:42px;height:42px;border-radius:13px;background:var(--orange);display:grid;place-items:center;overflow:hidden}
+.brand-mark img {width:100%;height:100%;object-fit:contain;display:block}
+.brand h2 {font-size:17px;margin:0;letter-spacing:-.5px}
+.brand small {display:block;color:#B8B3AC;font-size:10px;margin-top:5px;letter-spacing:1.5px}
+.nav-label {color:#89847E;font-size:10px;letter-spacing:1.6px;padding:0 12px;margin-bottom:8px}
+.nav {display:grid;gap:6px}
+.nav button {border:0;background:transparent;color:#C9C4BD;text-align:left;padding:13px 14px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}
+.nav button.active,.nav button:hover {background:#30271F;color:white}
+.nav button.active {box-shadow:inset 3px 0 var(--orange)}
+.nav-icon {width:20px;height:20px;flex-shrink:0}
+.nav-icon svg {width:100%;height:100%;display:block}
+.side-bottom {margin-top:auto;border-top:1px solid #3A332D;padding:17px 8px 0;color:#B8B3AC;font-size:11px;line-height:1.7}
+.side-bottom strong {color:white;display:block;font-size:12px}
+.main {min-width:0}
+.topbar {height:78px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:12px}
+.topbar small {color:var(--muted);font-size:11px}
+.topbar h3 {margin:4px 0 0;font-size:17px}
+.user {display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}
+.avatar {width:36px;height:36px;border-radius:50%;background:#FFE3D2;color:var(--orange);display:grid;place-items:center}
+.content {padding:30px 34px;max-width:1450px;margin:auto}
+.page-head {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}
+.page-head h1 {font-size:25px;letter-spacing:-.8px;margin:0}
+.page-head p {font-size:13px;color:var(--muted);margin:7px 0 0}
+.btn {border:1px solid var(--line);border-radius:9px;padding:11px 15px;background:white;color:var(--dark);font-size:12px;font-weight:700}
+.btn-primary {background:var(--orange);border-color:var(--orange);color:white}
+.btn-dark {background:var(--dark);border-color:var(--dark);color:white}
+.btn:hover {filter:brightness(.96)}
+.stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:23px}
+.stat,.panel {background:white;border:1px solid var(--line);border-radius:13px}
+.stat {padding:20px}
+.stat-top {display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon {background:#FFF0E5;border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-icon svg {width:16px;height:16px;display:block}
+.stat-value {font-size:25px;font-weight:800;letter-spacing:-.8px;margin-top:18px;overflow-wrap:anywhere}
+.stat-note {font-size:11px;color:var(--muted);margin-top:7px}
+.panel {padding:22px;margin-bottom:20px;min-width:0}
+.panel-head {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.panel-head h2 {font-size:15px;margin:0}
+.panel-head p {font-size:11px;color:var(--muted);margin:6px 0 0}
+.link-btn {border:0;background:none;color:var(--orange);font-weight:700;font-size:12px}
+table {border-collapse:collapse;width:100%;font-size:12px}
+th {font-size:10px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;text-align:left;background:#FAF9F7}
+th,td {padding:14px 12px;border-bottom:1px solid #F0EDE8;white-space:nowrap}
+tbody tr:last-child td {border-bottom:0}
+.table-wrap {overflow-x:auto}
+.customer {font-weight:700}
+.subtext {font-size:10px;color:var(--muted);margin-top:5px}
+.pill {display:inline-block;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#F0EEEA}
+.paid {background:#E2F5EC;color:#13734D}
+.partial {background:#FFF2D5;color:#986500}
+.unpaid {background:#FBE8E7;color:#AE3232}
+.empty {padding:35px 12px;text-align:center;color:var(--muted);font-size:13px}
+.empty strong {display:block;color:var(--dark);font-size:14px;margin-bottom:8px}
+.form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field {display:flex;flex-direction:column;gap:7px;min-width:0}
+.field label {font-size:11px;font-weight:700;color:#514B44}
+.field input,.field select,.field textarea,.search {width:100%;min-width:0;border:1px solid #DED9D1;border-radius:8px;padding:11px 12px;background:white;color:var(--dark);outline:none;font-size:12px}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus {border-color:var(--orange);box-shadow:0 0 0 3px #F85C051A}
+.field textarea {resize:vertical;min-height:75px}
 .full {grid-column:1/-1}
-
-.st {
-    font-weight:800;
-    margin:20px 0 10px;
-    padding-bottom:8px;
-    border-bottom:1px solid var(--l);
+.section-title {font-size:13px;font-weight:800;margin:24px 0 15px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item-row {display:grid;grid-template-columns:minmax(130px,2fr) 75px 105px 105px 35px;gap:8px;align-items:center;margin-bottom:10px}
+.item-row input {width:100%;min-width:0;border:1px solid #DED9D1;border-radius:7px;padding:10px 8px;font-size:12px}
+.item-row .line-total {font-size:12px;font-weight:700;text-align:right}
+.remove {border:0;background:#FBE8E7;color:var(--red);border-radius:7px;height:34px}
+.items-head {display:grid;grid-template-columns:minmax(130px,2fr) 75px 105px 105px 35px;gap:8px;color:var(--muted);font-size:10px;margin-bottom:10px}
+.items-head span:nth-child(4) {text-align:right}
+.add-line {border:1px dashed #D6CFC6;background:#FCFBF9;border-radius:8px;padding:11px;width:100%;color:#6C655C;font-size:12px;font-weight:700}
+.totals {margin:22px 0 0 auto;max-width:330px;display:grid;gap:12px}
+.total-line {display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.total-line strong {font-size:13px}
+.total-line.grand {border-top:1px solid var(--line);padding-top:14px;font-size:15px;font-weight:800}
+.total-line.grand strong {font-size:22px;color:var(--orange)}
+.form-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:25px}
+.filters {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters .search {flex:1;min-width:180px;max-width:400px}
+.filters select {border:1px solid var(--line);background:white;border-radius:8px;padding:10px;font-size:12px}
+.report-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bar-list {display:grid;gap:16px}
+.bar-label {display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.bar {height:8px;background:#F0EDE8;border-radius:20px;overflow:hidden}
+.bar-fill {height:100%;background:var(--orange);border-radius:20px}
+.toast {position:fixed;right:20px;bottom:20px;background:var(--dark);color:white;padding:14px 18px;border-radius:10px;font-size:12px;box-shadow:0 8px 30px #0002;z-index:20;max-width:90vw}
+.hidden {display:none!important}
+footer {text-align:center;font-size:10px;color:#8A847D;padding:15px}
+@media(max-width:1000px) {
+ .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content {padding:24px 20px}
+ .topbar {padding:0 20px}
 }
-
-/* ITEM CARDS */
-
-#items {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:14px;
-    margin-bottom:14px;
-}
-
-.ir {
-    background:#FCFBF9;
-    border:1px solid var(--l);
-    border-radius:13px;
-    padding:14px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    min-width:0;
-}
-
-.ir .field {
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-    min-width:0;
-}
-
-.ir .field.full {grid-column:1/-1}
-
-.ir label {
-    font-size:11px;
-    font-weight:700;
-    color:#625C55;
-}
-
-.ir input,.ir select {
-    width:100%;
-    min-width:0;
-    padding:10px;
-    font-size:16px;
-    border:1px solid #DED9D1;
-    border-radius:8px;
-}
-
-.ir .lt {
-    background:#FFF2E9;
-    color:var(--o);
-    font-weight:800;
-    text-align:left;
-    font-size:14px;
-}
-
-.item-heading {
-    grid-column:1/-1;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid var(--l);
-    padding-bottom:9px;
-    font-weight:800;
-    font-size:12px;
-}
-
-.item-heading .number {
-    color:var(--o);
-    margin-right:5px;
-}
-
-.ir .x {
-    border:0;
-    background:#FBE8E7;
-    color:var(--r);
-    border-radius:7px;
-    padding:8px 11px;
-    font-weight:700;
-    min-height:36px;
-}
-
-.add {
-    width:100%;
-    border:1px dashed #D6CFC6;
-    background:#FCFBF9;
-    border-radius:9px;
-    padding:13px;
-    font-weight:700;
-    color:var(--m);
-    min-height:45px;
-}
-
-.add:hover {border-color:var(--o);color:var(--o)}
-
-.pc {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
-.pc label {
-    flex:1;
-    min-width:110px;
-    position:relative;
-}
-
-.pc input {
-    position:absolute;
-    opacity:0;
-    inset:0;
-    width:100%;
-    height:100%;
-    margin:0;
-    cursor:pointer;
-}
-
-.pc span {
-    display:block;
-    text-align:center;
-    padding:11px;
-    border:1.5px solid #DED9D1;
-    border-radius:9px;
-    font-weight:800;
-    font-size:12px;
-}
-
-.pc input:checked+span.a {
-    background:#E2F5EC;
-    border-color:var(--g);
-    color:var(--g);
-}
-
-.pc input:checked+span.c {
-    background:#FBE8E7;
-    border-color:var(--r);
-    color:var(--r);
-}
-
-.tots {
-    margin:18px 0 0 auto;
-    max-width:300px;
-    display:grid;
-    gap:9px;
-}
-
-.tl {
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-}
-
-.tl.big {
-    border-top:1px solid var(--l);
-    padding-top:10px;
-    font-weight:800;
-    font-size:16px;
-}
-
-.tl.big b {color:var(--o)}
-
-.acts {
-    display:flex;
-    justify-content:flex-end;
-    gap:8px;
-    margin-top:18px;
-    flex-wrap:wrap;
-}
-
-.flt {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:12px;
-}
-
-.flt input {flex:1;min-width:160px}
-.flt select {width:auto}
-
-.bar {
-    height:8px;
-    background:#F0EDE8;
-    border-radius:20px;
-    overflow:hidden;
-    margin:6px 0 12px;
-}
-
-.bar i {display:block;height:100%;background:var(--o)}
-.bl {display:flex;justify-content:space-between;font-size:12px}
-
-/* TOAST */
-
-.toast {
-    position:fixed;
-    right:14px;
-    bottom:max(14px,env(safe-area-inset-bottom));
-    background:var(--d);
-    color:#fff;
-    padding:13px 16px;
-    border-radius:10px;
-    font-size:12px;
-    z-index:99;
-    max-width:90vw;
-    box-shadow:0 5px 20px #0002;
-}
-
-/* LOGIN */
-
-#loginPage {
-    min-height:100vh;
-    min-height:100dvh;
-}
-
-.login {
-    min-height:100vh;
-    min-height:100dvh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    padding-top:max(20px,env(safe-area-inset-top));
-    padding-bottom:max(20px,env(safe-area-inset-bottom));
-}
-
-.card {
-    background:#fff;
-    border:1px solid var(--l);
-    border-radius:22px;
-    max-width:400px;
-    width:100%;
-    padding:34px 26px;
-    box-shadow:0 20px 40px #0001;
-}
-
-.card .logo {
-    width:56px;
-    height:56px;
-    border-radius:16px;
-    background:var(--o);
-    display:block;
-    margin:0 auto 12px;
-    object-fit:contain;
-}
-
-.card h2 {text-align:center;margin:0}
-.card p.t {
-    text-align:center;
-    color:var(--m);
-    font-size:12px;
-    margin:6px 0 22px;
-}
-
-.card .f {margin-bottom:14px}
-
-.card button {
-    width:100%;
-    padding:14px;
-    border:0;
-    border-radius:12px;
-    background:var(--o);
-    color:#fff;
-    font-weight:800;
-}
-
-/* RECEIPT */
-
-.rp {
-    max-width:700px;
-    width:100%;
-    margin:auto;
-    background:#fff;
-    border:1px solid var(--l);
-    padding:26px;
-}
-
-.rh {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    border-bottom:2px solid var(--d);
-    padding-bottom:16px;
-}
-
-.rh img {
-    width:46px;
-    height:46px;
-    border-radius:12px;
-    background:var(--o);
-    object-fit:contain;
-}
-
-.rm {
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    margin:18px 0;
-    font-size:12px;
-}
-
-.rt {
-    margin:16px 0 0 auto;
-    max-width:260px;
-    display:grid;
-    gap:8px;
-}
-
-.th {
-    text-align:center;
-    border-top:1px solid #ddd;
-    margin-top:22px;
-    padding-top:14px;
-    font-size:12px;
-}
-
-/* RESPONSIVE */
-
-@media(min-width:700px) {
-    .stats {grid-template-columns:repeat(4,1fr)}
-    .grid {grid-template-columns:1fr 1fr}
-}
-
 @media(max-width:650px) {
-    #items {grid-template-columns:1fr}
+ .app {grid-template-columns:1fr}
+ .sidebar {padding:12px;gap:12px}
+ .brand {padding:4px 6px}
+ .brand-mark {width:36px;height:36px}
+ .nav-label,.side-bottom {display:none}
+ .nav {display:flex;overflow-x:auto;gap:5px}
+ .nav button {flex-shrink:0;padding:10px;border-radius:8px;font-size:11px;gap:6px}
+ .nav-icon {width:auto}
+ .topbar {height:62px;padding:0 15px}
+ .content {padding:20px 13px}
+ .page-head h1 {font-size:22px}
+ .stats {gap:9px}
+ .stat {padding:14px}
+ .stat-value {font-size:21px;margin-top:14px}
+ .stat-note {font-size:10px}
+ .panel {padding:15px}
+ .form-grid {grid-template-columns:1fr}
+ .full {grid-column:auto}
+ .item-row {grid-template-columns:minmax(100px,1fr) 52px 75px 78px 30px;gap:5px}
+ .item-row input {padding:9px 5px;font-size:11px}
+ .items-head {grid-template-columns:minmax(100px,1fr) 52px 75px 78px 30px;gap:5px;font-size:9px}
+ .item-row .line-total {font-size:10px}
+ .report-grid {grid-template-columns:1fr}
+ .form-actions {flex-wrap:wrap}
+ .form-actions button {flex:1}
 }
-
-@media(max-width:600px) {
-    #shell > .wrap {padding:12px}
-    .panel {padding:12px}
-    .rp {padding:15px}
-    .rm {font-size:11px}
-    .top {padding-left:12px;padding-right:12px}
-    .who {font-size:10px}
-    .brand {font-size:13px}
-    .stat {padding:12px}
-    .stat b {font-size:17px}
-}
-
-@media(display-mode:standalone) {
-    body {min-height:100dvh}
-}
-
 @media print {
-    @page {margin:12mm}
-
-    body {background:#fff}
-
-    .top,nav,.np,.toast {display:none!important}
-
-    #shell:not(.hidden) {
-        display:block;
-        height:auto;
-        overflow:visible;
-    }
-
-    #shell > .wrap {
-        display:block;
-        padding:0;
-        overflow:visible;
-    }
-
-    #receiptPage {display:block!important}
-
-    .rp {
-        border:0;
-        max-width:100%;
-        padding:0;
-    }
-
-    .tw {overflow:visible}
-    table {font-size:10px}
-    th,td {padding:7px 5px}
+ body {background:white}
+ .sidebar,.topbar,.no-print,footer {display:none!important}
+ .app {display:block}
+ .content {padding:0;max-width:none}
+ body.printing * {visibility:hidden}
+ body.printing #printReceipt,body.printing #printReceipt * {visibility:visible}
+ body.printing #printReceipt {position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+ body.printing .print-only {display:block!important}
 }
+.print-only {display:none}
+.receipt-paper {max-width:700px;margin:0 auto;padding:28px;background:white;border:1px solid var(--line);color:#17110B}
+.receipt-brand {display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--dark);padding-bottom:20px}
+.receipt-brand .brand-mark {flex-shrink:0;overflow:hidden}
+.receipt-brand .brand-mark img {width:100%;height:100%;object-fit:contain;display:block}
+.receipt-brand h2 {margin:0;font-size:21px}
+.receipt-brand p {margin:6px 0 0;color:#777;font-size:11px}
+.receipt-meta {display:flex;justify-content:space-between;gap:15px;margin:22px 0;font-size:12px}
+.receipt-paper table th,.receipt-paper table td {padding:10px 6px}
+.receipt-total {margin:20px 0 0 auto;max-width:270px;display:grid;gap:10px}
+.receipt-thanks {border-top:1px solid #ddd;margin-top:25px;padding-top:16px;text-align:center;font-size:12px}
+
+/* ── Report enrichment ── */
+.report-hero {display:flex;gap:14px;margin:0 0 22px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px #0000000c}
+.report-hero-cell {flex:1;background:var(--orange);position:relative;height:150px}
+.report-hero-img {width:100%;height:100%;object-fit:cover;display:block}
+.report-hero-overlay {position:absolute;inset:0;background:linear-gradient(135deg,#F85C05cc,#d94a00b3);display:flex;align-items:center;justify-content:center;color:white;padding:20px}
+.report-hero-text h2 {margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.4px}
+.report-hero-text p {margin:0;font-size:13px;color:rgba(255,255,255,.92);font-weight:500;line-height:1.45}
+.report-hero-reach {margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:4px 10px;opacity:.95}
+.report-stat-extra {display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+
+/* ── Order tracking stepper ── */
+.tracker {display:flex;align-items:center;gap:12px;margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#FCFBF9}
+.tracker-step {flex:1;position:relative;display:flex;flex-direction:column;align-items:center}
+.tracker-step:not(:last-child)::after{content:'';position:absolute;top:26px;left:50%;right:50%;height:2px;background:#D8D3C9;z-index:0}
+.tracker-step.done:not(:last-child)::after{background:var(--green)}
+.tracker-dot {position:relative;z-index:2;width:22px;height:22px;border-radius:50%;border:2px solid #D8D3C9;background:white;display:grid;place-items:center;font-size:11px;font-weight:800;margin-bottom:8px}
+.tracker-step.done .tracker-dot{background:var(--green);border-color:var(--green);color:white}
+.tracker-step.active .tracker-dot{background:var(--orange);border-color:var(--orange);color:white;box-shadow:0 0 0 4px #F85C0533}
+.tracker-label{font-size:11px;font-weight:800;color:#8A847D;text-align:center;letter-spacing:.4px;text-transform:uppercase}
+.tracker-step.done .tracker-label,.tracker-step.active .tracker-label{color:var(--dark)}
+.tracker-note{font-size:12px;font-weight:700;color:var(--dark);margin-top:10px}
+
+/* ── Pie chart ── */
+.pie-wrap{position:relative;width:170px;height:170px;margin:0 auto 12px}
+.pie{width:100%;height:100%;border-radius:50%;background:#F0EDE8}
+.pie::after{content:'';position:absolute;inset:22px;background:var(--white);border-radius:50%}
+.pie-legend{display:flex;flex-direction:column;gap:8px;font-size:12px}
+.pie-leg{display:flex;align-items:center;gap:8px}
+.pie-dot{width:10px;height:10px;border-radius:50%}
+.status-update{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#FCFBF9}
+.status-update label{font-size:11px;font-weight:800;letter-spacing:.3px;color:#514B44;text-transform:uppercase;display:block;margin-bottom:8px}
+.status-update select,.status-update input{width:100%;border:1px solid #DED9D1;border-radius:8px;padding:11px 12px;background:white;color:var(--dark);outline:none;font-size:12px;font-family:inherit}
+.status-update select:focus,.status-update input:focus{border-color:var(--green);box-shadow:0 0 0 3px #17865B1A}
+
+/* ── Login page ── */
+.login-wrap {min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px 24px;margin:0;position:relative;overflow:hidden}
+.login-wrap::before{content:"";position:absolute;inset:-10% -10% -10% -10%;background:radial-gradient(circle at 20% 30%,rgba(248,92,5,.08),transparent 45%),radial-gradient(circle at 80% 70%,rgba(23,17,11,.06),transparent 45%);z-index:0}
+.login-card {position:relative;z-index:1;background:var(--white);border:1px solid var(--line);border-radius:24px;width:100%;max-width:400px;padding:44px 32px;box-shadow:0 24px 48px rgba(0,0,0,.08),0 0 0 1px rgba(248,92,5,.06)}
+.login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),#FFC93C);border-radius:24px 24px 0 0}
+.login-brand {text-align:center;margin-bottom:34px}
+.login-brand .mark {width:56px;height:56px;border-radius:16px;background:var(--orange);display:inline-grid;place-items:center;overflow:hidden;margin:0 auto 18px;box-shadow:0 8px 20px rgba(248,92,5,.35)}
+.login-brand .mark img {width:100%;height:100%;object-fit:contain;display:block}
+.login-brand h2 {margin:0 0 8px;font-size:26px;font-weight:800;letter-spacing:-.4px;color:var(--dark)}
+.login-brand p {margin:0;font-size:14px;color:var(--muted);line-height:1.6;font-weight:500}
+.login-form {color:var(--dark)}
+.login-form h1 {margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:-.4px;color:var(--dark)}
+.login-form p {margin:0 0 30px;font-size:15px;color:var(--muted);font-weight:500}
+.login-field {display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.login-field label {font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--dark);text-transform:uppercase;opacity:.8}
+.login-input-wrap {position:relative}
+.login-input {width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 16px 15px 50px;background:#FAF9F6;color:var(--dark);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.login-input::placeholder {color:#B8B3AC}
+.login-input:focus {border-color:var(--orange);background:var(--white);box-shadow:0 0 0 4px rgba(248,92,5,.12)}
+.login-input-icon {position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;display:grid;place-items:center;color:#A6A097;pointer-events:none;font-size:16px}
+.login-btn {width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,var(--orange),#e65600);color:var(--white);font-size:15px;font-weight:800;letter-spacing:.2px;padding:15px;box-shadow:0 10px 24px rgba(248,92,5,.3);transition:transform .15s,box-shadow .15s,filter .15s;cursor:pointer}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(248,92,5,.38)}
+.login-btn:active{transform:translateY(0);filter:brightness(.95)}
+.login-divider {display:flex;align-items:center;gap:12px;margin:26px 0;font-size:10.5px;color:#A6A097;text-transform:uppercase;letter-spacing:.8px}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-footer {margin-top:30px;font-size:11px;color:#8A847D;text-align:center;letter-spacing:.5px;text-transform:uppercase}
+@media (max-width:640px){.login-card{max-width:100%;border-radius:0;padding:32px 24px}.login-wrap{padding:0 16px;min-height:auto}}
 </style>
 </head>
-
 <body>
-
-<!-- LOGIN -->
-
-<section id="loginPage" class="pg hidden">
-<div class="login">
-<div class="card">
-
-<img class="logo" src="logo-mark-clean.png" alt="Maungu">
-
-<h2>MAUNGU</h2>
-
-<p class="t">Maungu's Couture and Trade · Men's Fashion · Ghana</p>
-
-<form id="loginForm">
-
-<div class="f">
-<label>YOUR EMAIL</label>
-<input type="email" id="em" required autocomplete="username" placeholder="Enter your email">
-</div>
-
-<div class="f">
-<label>PASSWORD</label>
-<input type="password" id="pw" required autocomplete="current-password" placeholder="Enter your password">
-</div>
-
-<button type="submit">SIGN IN</button>
-
-</form>
-</div>
-</div>
+<section id="loginPage" class="hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="mark"><img src="assets/logo-mark-clean.png" alt="MAUNGU logo" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+        <h2>MAUNGU</h2>
+        <p>Maungu's Couture and Trade · Men's Fashion · Ghana</p>
+      </div>
+      <form id="loginForm" class="login-form" novalidate>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage your receipts and sales.</p>
+        <div class="login-field">
+          <label for="loginEmail">Your email</label>
+          <div class="login-input-wrap"><span class="login-input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span><input type="email" id="loginEmail" required placeholder="Enter your email" autocomplete="email" class="login-input"></div>
+        </div>
+        <div class="login-field">
+          <label for="loginPassword">Password</label>
+          <div class="login-input-wrap"><span class="login-input-icon">🔒</span><input type="password" id="loginPassword" required placeholder="Enter your password" autocomplete="current-password" class="login-input"></div>
+        </div>
+        <button type="submit" class="login-btn">SIGN IN</button>
+        <div class="login-divider">Or continue</div>
+      </form>
+      <div class="login-footer">MAUNGU'S COUTURE AND TRADE · RECEIPT MANAGER</div>
+    </div>
+    </div>
+  </div>
 </section>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="assets/logo-mark-clean.png" alt="MAUNGU logo"></div>
+      <div><h2>MAUNGU</h2><small>RECEIPT MANAGER</small></div>
+    </div>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Dashboard</button>
+        <button data-page="new"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>New receipt</button>
+        <button data-page="history"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Transactions</button>
+        <button data-page="reports"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Reports</button>
+      </nav>
+    </div>
+    <div class="side-bottom"><strong>Maungu's Couture and Trade</strong>Men's fashion · Ghana<br>Currency: GHS (GH₵)<br><br>Supabase sign-in · Receipts still stored locally</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><small>MAUNGU / <span id="crumb">OVERVIEW</span></small><h3 id="topTitle">Business overview</h3></div>
+      <div class="user"><div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span id="userLabel">Business workspace</span><button class="btn" id="signOutBtn" style="padding:6px 10px;font-size:11px;margin-left:10px">Sign out</button></div>
+    </header>
+    <div class="content">
+      <section id="dashboardPage">
+        <div class="page-head"><div><h1>Good business starts here.</h1><p>Track receipts, payments and sales in one place.</p></div><button class="btn btn-primary" onclick="showPage('new')">＋ Create receipt</button></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-top">Total sales <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13l5 5M17 13l-5 5M17 13V3"/></svg></span></div><div class="stat-value" id="statSales">GH₵0.00</div><div class="stat-note">Value of saved receipts</div></div>
+          <div class="stat"><div class="stat-top">Collected <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div><div class="stat-value" id="statPaid">GH₵0.00</div><div class="stat-note">Payments recorded</div></div>
+          <div class="stat"><div class="stat-top">Outstanding <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div><div class="stat-value" id="statBalance">GH₵0.00</div><div class="stat-note">Remaining customer balances</div></div>
+          <div class="stat"><div class="stat-top">Receipts <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span></div><div class="stat-value" id="statCount">0</div><div class="stat-note">Saved transactions</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Recent transactions</h2><p>Your latest saved receipts</p></div><button class="link-btn" onclick="showPage('history')">View all →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Receipt / Customer</th><th>Date</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+          <div id="recentEmpty" class="empty"><strong>No transactions yet</strong>Create your first receipt to see your business activity here.</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Quick actions</h2><p>Keep your daily work moving.</p></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="showPage('new')">＋ New customer receipt</button><button class="btn" onclick="showPage('history')">Search transactions</button><button class="btn" onclick="exportCSV()">Export CSV backup</button></div>
+        </div>
+      </section>
 
+      <section id="newPage" class="hidden">
+        <div class="page-head"><div><h1>Create a receipt</h1><p>Enter the sale details. Totals update automatically.</p></div><button class="btn" onclick="showPage('history')">Transaction history</button></div>
+        <form id="saleForm" class="panel">
+          <div class="section-title" style="margin-top:0">01 / Customer information</div>
+          <div class="form-grid">
+            <div class="field"><label for="customerName">CUSTOMER NAME *</label><input id="customerName" required placeholder="e.g. Kwame Mensah"></div>
+            <div class="field"><label for="customerPhone">PHONE NUMBER</label><input id="customerPhone" placeholder="e.g. 024 000 0000"></div>
+            <div class="field full"><label for="customerAddress">DELIVERY ADDRESS (OPTIONAL)</label><input id="customerAddress" placeholder="Town, area or delivery address"></div>
+          </div>
+          <div class="section-title">02 / Items purchased</div>
+          <div class="items-head"><span>ITEM / DESCRIPTION</span><span>QTY</span><span>UNIT PRICE</span><span>AMOUNT</span><span></span></div>
+          <div id="items"></div>
+          <button class="add-line" type="button" onclick="addItem()">＋ Add another item</button>
+          <div class="section-title">03 / Payment and delivery</div>
+          <div class="form-grid">
+            <div class="field"><label for="delivery">DELIVERY FEE (GH₵)</label><input type="number" id="delivery" min="0" step=".01" value="0"></div>
+            <div class="field"><label for="discount">DISCOUNT (GH₵)</label><input type="number" id="discount" min="0" step=".01" value="0"></div>
+            <div class="field"><label for="amountPaid">AMOUNT RECEIVED (GH₵)</label><input type="number" id="amountPaid" min="0" step=".01" value="0"></div>
+            <div class="field"><label for="paymentMethod">PAYMENT METHOD</label><select id="paymentMethod"><option>Mobile Money</option><option>Cash</option><option>Cash on Delivery</option><option>Bank Transfer</option><option>Other</option></select></div>
+            <div class="field"><label for="orderStatus">ORDER STATUS</label><select id="orderStatus"><option>Pending</option><option>Processing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></div>
+            <div class="field full"><label for="notes">NOTES (OPTIONAL)</label><textarea id="notes" placeholder="Extra details about the order"></textarea></div>
+          </div>
+          <div class="totals">
+            <div class="total-line"><span>Items subtotal</span><strong id="subtotalView">GH₵0.00</strong></div>
+            <div class="total-line"><span>Delivery</span><strong id="deliveryView">GH₵0.00</strong></div>
+            <div class="total-line"><span>Discount</span><strong id="discountView">− GH₵0.00</strong></div>
+            <div class="total-line grand"><span>Total due</span><strong id="totalView">GH₵0.00</strong></div>
+            <div class="total-line"><span>Balance remaining</span><strong id="balanceView">GH₵0.00</strong></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn" onclick="resetForm()">Clear form</button><button type="submit" class="btn btn-primary">Save receipt →</button></div>
+        </form>
+      </section>
 
-<!-- APPLICATION -->
+      <section id="historyPage" class="hidden">
+        <div class="page-head"><div><h1>Transactions</h1><p>Find receipts and review recorded payments.</p></div><button class="btn btn-primary" onclick="showPage('new')">＋ New receipt</button></div>
+        <div class="panel">
+          <div class="filters"><input id="searchInput" class="search" placeholder="Search receipt, customer or phone…"><select id="statusFilter"><option value="">All payment statuses</option><option>Paid</option><option>Partially Paid</option><option>Unpaid</option></select><button class="btn" onclick="exportCSV()">Export CSV ↓</button><button class="btn" onclick="exportJSON()">Backup JSON ↓</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Receipt / Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+          <div id="historyEmpty" class="empty"><strong>No matching receipts</strong>Your saved transactions will appear here.</div>
+        </div>
+      </section>
 
-<div id="shell" class="hidden">
+      <section id="reportsPage" class="hidden">
+        <div class="page-head"><div><h1>Sales reports</h1><p>A quick summary of your saved receipt records.</p></div><button class="btn" onclick="exportCSV()">Export report ↓</button></div>
 
-<div class="top">
+        <div class="report-hero">
+          <div class="report-hero-cell"><img src="assets/59b8dfa2b099f33872402445830af6c5.jpg" alt="Order delivery tracking" class="report-hero-img"><div class="report-hero-overlay"><div class="report-hero-text"><h2>Orders delivered</h2><p>Track which orders have reached your customers.</p><div class="report-hero-reach">● Fulfilment tracking</div></div></div></div>
+          <div class="report-hero-cell"><img src="assets/6088715f74d41326e887297ff8b80917.jpg" alt="Customer reach" class="report-hero-img"><div class="report-hero-overlay"><div class="report-hero-text"><h2>Customer reach</h2><p>See orders that have been fulfilled and delivered.</p><div class="report-hero-reach">● Customer reached</div></div></div></div>
+        </div>
 
-<div class="brand">
-<img src="logo-mark-clean.png" alt="">
-MAUNGU
+        <div class="stats">
+          <div class="stat"><div class="stat-top">Recorded sales</div><div class="stat-value" id="reportSales">GH₵0.00</div><div class="stat-note">Total value of receipts</div></div>
+          <div class="stat"><div class="stat-top">Collected</div><div class="stat-value" id="reportPaid">GH₵0.00</div><div class="stat-note">Amount received</div></div>
+          <div class="stat"><div class="stat-top">Balances due</div><div class="stat-value" id="reportBalance">GH₵0.00</div><div class="stat-note">Still outstanding</div></div>
+          <div class="stat"><div class="stat-top">Average receipt</div><div class="stat-value" id="reportAverage">GH₵0.00</div><div class="stat-note">Average recorded sale</div></div>
+        </div>
+
+        <div class="report-stat-extra">
+          <div class="stat"><div class="stat-top">Orders delivered <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div><div class="stat-value" id="reportDelivered">0</div><div class="stat-note">Orders marked delivered</div></div>
+          <div class="stat"><div class="stat-top">Not yet reached <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div><div class="stat-value" id="reportPending">0</div><div class="stat-note">Pending, processing or ready</div></div>
+        </div>
+
+        <div class="report-grid">
+          <div class="panel"><div class="panel-head"><div><h2>Payment status</h2><p>Share of recorded receipts</p></div></div><div class="bar-list" id="statusBars"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Payment methods</h2><p>Total amount collected by method</p></div></div><div class="bar-list" id="methodBars"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Order status</h2><p>Whether orders have reached customers</p></div></div><div class="bar-list" id="orderStatusBars"></div></div>
+          <div class="panel pie-panel"><div class="panel-head"><div><h2>Order mix</h2><p>Share of orders by status</p></div></div><div class="pie-wrap" id="pieWrap"><canvas id="pieChart" width="170" height="170"></canvas></div><div class="pie-legend" id="pieLegend"></div></div>
+        </div>
+      </section>
+
+      <section id="receiptPage" class="hidden">
+        <div class="page-head no-print"><div><h1>Receipt preview</h1><p>Review your receipt before printing.</p></div><div style="display:flex;gap:8px"><button class="btn" onclick="showPage('history')">Back</button><button class="btn btn-primary" onclick="printCurrent()">Print / Save PDF</button></div></div>
+        <div id="printReceipt" class="receipt-paper"></div>
+      </section>
+      <footer>MAUNGU'S COUTURE AND TRADE · RECEIPT MANAGER · SUPABASE AUTH</footer>
+    </div>
+  </main>
 </div>
-
-<div class="who">
-<span id="who"></span>
-<button class="btn" id="out" style="padding:6px 10px">Sign out</button>
-</div>
-
-</div>
-
-<nav>
-<button data-p="dashboard">Dashboard</button>
-<button data-p="new">New receipt</button>
-<button data-p="history">Transactions</button>
-<button data-p="reports">Reports</button>
-</nav>
-
-<div class="wrap">
-
-<!-- DASHBOARD -->
-
-<section id="dashboardPage" class="pg hidden">
-
-<h1>Good business starts here.</h1>
-<p class="sub">Track receipts, payments and sales in one place.</p>
-
-<div class="stats">
-
-<div class="stat"><small>Total sales</small><b id="dS">GH₵0.00</b></div>
-<div class="stat"><small>Collected</small><b id="dP">GH₵0.00</b></div>
-<div class="stat"><small>Outstanding</small><b id="dB">GH₵0.00</b></div>
-<div class="stat"><small>Receipts</small><b id="dC">0</b></div>
-
-</div>
-
-<div class="panel">
-
-<b>Recent transactions</b>
-
-<div class="tw">
-<table>
-<thead>
-<tr>
-<th>Receipt / Customer</th>
-<th>Date</th>
-<th>Total</th>
-<th>Status</th>
-<th></th>
-</tr>
-</thead>
-<tbody id="dR"></tbody>
-</table>
-</div>
-
-<div id="dE" class="empty">No transactions yet. Create your first receipt.</div>
-
-</div>
-
-<button class="btn pri" onclick="show('new')">＋ Create receipt</button>
-<button class="btn" onclick="csv()">Export CSV backup</button>
-
-</section>
-
-
-<!-- NEW RECEIPT -->
-
-<section id="newPage" class="pg hidden">
-
-<h1>Create a receipt</h1>
-<p class="sub">Enter the sale details. Totals update automatically.</p>
-
-<form id="saleForm" class="panel">
-
-<div class="st" style="margin-top:0">01 / Customer</div>
-
-<div class="grid">
-
-<div class="f">
-<label>CUSTOMER NAME *</label>
-<input id="cn" required placeholder="e.g. Kwame Mensah">
-</div>
-
-<div class="f">
-<label>PHONE</label>
-<input id="cp" placeholder="024 000 0000">
-</div>
-
-<div class="f full">
-<label>DELIVERY ADDRESS (OPTIONAL)</label>
-<input id="ca">
-</div>
-
-</div>
-
-
-<div class="st">02 / Items</div>
-
-<div id="items"></div>
-
-<button type="button" class="add" id="addItemBtn">＋ Add another item</button>
-
-
-<div class="st">03 / Payment</div>
-
-<div class="grid">
-
-<div class="f">
-<label>DELIVERY FEE (GH₵)</label>
-<input type="number" id="delivery" min="0" step=".01" value="0">
-</div>
-
-<div class="f">
-<label>DISCOUNT (GH₵)</label>
-<input type="number" id="discount" min="0" step=".01" value="0">
-</div>
-
-<div class="f">
-<label>AMOUNT RECEIVED (GH₵)</label>
-<input type="number" id="paid" min="0" step=".01" value="0">
-</div>
-
-<div class="f">
-<label>PAYMENT METHOD</label>
-<select id="pm">
-<option>Mobile Money</option>
-<option>Cash</option>
-<option>Cash on Delivery</option>
-<option>Bank Transfer</option>
-<option>Other</option>
-</select>
-</div>
-
-<div class="f full">
-<label>PAYMENT STATUS *</label>
-<div class="pc">
-<label>
-<input type="radio" name="ps" value="Paid">
-<span class="a">Paid</span>
-</label>
-<label>
-<input type="radio" name="ps" value="Unpaid">
-<span class="c">Unpaid</span>
-</label>
-</div>
-</div>
-
-<div class="f full">
-<label>NOTES (OPTIONAL)</label>
-<textarea id="nt"></textarea>
-</div>
-
-</div>
-
-
-<div class="tots">
-<div class="tl"><span>Subtotal</span><b id="vSub">GH₵0.00</b></div>
-<div class="tl big"><span>Total due</span><b id="vTotal">GH₵0.00</b></div>
-<div class="tl"><span>Balance</span><b id="vBal">GH₵0.00</b></div>
-</div>
-
-<div class="acts">
-<button type="button" class="btn" id="clearBtn">Clear</button>
-<button type="submit" class="btn pri" id="saveBtn">Save receipt →</button>
-</div>
-
-</form>
-</section>
-
-
-<!-- TRANSACTIONS -->
-
-<section id="historyPage" class="pg hidden">
-
-<h1>Transactions</h1>
-<p class="sub">Find receipts and review payments.</p>
-
-<div class="panel">
-
-<div class="flt">
-<input id="q" placeholder="Search receipt, customer or phone…">
-
-<select id="sf">
-<option value="">All statuses</option>
-<option>Paid</option>
-<option>Unpaid</option>
-</select>
-
-<button class="btn" onclick="csv()">CSV ↓</button>
-<button class="btn" onclick="json()">Backup JSON ↓</button>
-</div>
-
-<div class="tw">
-<table>
-<thead>
-<tr>
-<th>Receipt / Customer</th>
-<th>Date</th>
-<th>Total</th>
-<th>Paid</th>
-<th>Balance</th>
-<th>Status</th>
-<th></th>
-</tr>
-</thead>
-<tbody id="hR"></tbody>
-</table>
-</div>
-
-<div id="hE" class="empty">No matching receipts.</div>
-
-</div>
-</section>
-
-
-<!-- REPORTS -->
-
-<section id="reportsPage" class="pg hidden">
-
-<h1>Sales reports</h1>
-<p class="sub">Summary of your saved receipts.</p>
-
-<div class="stats">
-<div class="stat"><small>Recorded sales</small><b id="rS"></b></div>
-<div class="stat"><small>Collected</small><b id="rP"></b></div>
-<div class="stat"><small>Balances due</small><b id="rB"></b></div>
-<div class="stat"><small>Average receipt</small><b id="rA"></b></div>
-</div>
-
-<div class="grid">
-
-<div class="panel">
-<b>Payment status</b>
-<div id="sB" style="margin-top:12px"></div>
-</div>
-
-<div class="panel">
-<b>Payment methods</b>
-<div id="mB" style="margin-top:12px"></div>
-</div>
-
-</div>
-</section>
-
-
-<!-- RECEIPT VIEW -->
-
-<section id="receiptPage" class="pg hidden">
-
-<div class="np" style="display:flex;gap:8px;margin-bottom:12px">
-<button class="btn" onclick="show('history')">Back</button>
-<button class="btn pri" onclick="window.print()">Print / Save PDF</button>
-</div>
-
-<div id="rc" class="rp"></div>
-
-</section>
-
-</div>
-</div>
-
 <div id="toast" class="toast hidden"></div>
-
-
-<!-- FIREBASE -->
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
-/* FIREBASE CONFIGURATION */
-
-firebase.initializeApp({
-    apiKey:"AIzaSyAYpuyiq0HpPvuCbmtBbMt8nm1YQ79w7tk",
-    authDomain:"maungusreceipt.firebaseapp.com",
-    projectId:"maungusreceipt",
-    storageBucket:"maungusreceipt.firebasestorage.app",
-    messagingSenderId:"841435446210",
-    appId:"1:841435446210:web:829304b10c63e59b08745b"
-});
-
-const auth=firebase.auth();
-const db=firebase.firestore();
-
-const $=id=>document.getElementById(id);
-
-const money=n=>'GH₵'+Number(n||0).toLocaleString('en-GH',{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-});
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-}[c]));
-
-const dt=i=>new Date(i).toLocaleDateString('en-GB',{
-    day:'2-digit',
-    month:'short',
-    year:'numeric'
-});
-
-function cleanStatus(s){
-    return s==='Paid'?'Paid':'Unpaid';
-}
-
-const pill=s=>{
-    const status=cleanStatus(s);
-    return `<span class="pill ${status}">${status}</span>`;
-};
-
-let user=null;
+// Maungu Receipt Manager — Supabase Auth connection
+const SUPABASE_URL = 'https://dxutperypxhfqpgltzxu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_XWjDwgLDvtsYvUT8PqPLEw_ALf7WW61';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const KEY='maungu_receipt_manager_v1';
 let sales=[];
-let tt;
-
-const ref=()=>db.collection('users').doc(user.uid).collection('sales');
-
-
-/* NOTIFICATIONS */
-
-function note(m){
-    const t=$('toast');
-    t.textContent=m;
-    t.classList.remove('hidden');
-
-    clearTimeout(tt);
-
-    tt=setTimeout(()=>{
-        t.classList.add('hidden');
-    },3500);
+let currentReceipt=null;
+let toastTimer;
+const $=id=>document.getElementById(id);
+const toCents=value=>Math.round((Number(value)||0)*100);
+const fromCents=value=>Math.max(0,Number(value)||0)/100;
+const money=n=>'GH₵'+(Number.isFinite(Number(n))?Number(n):0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Always calculate outstanding balance from the sale total and all payments received.
+// This also repairs older saved receipts that do not contain a balance field.
+function saleAmounts(s){
+  const total=fromCents(toCents(s?.total));
+  const paid=fromCents(Math.min(toCents(total),toCents(s?.paid)));
+  const balance=fromCents(Math.max(0,toCents(total)-toCents(paid)));
+  return {total,paid,balance};
 }
-
-
-/* PAGE NAVIGATION */
-
-function show(p){
-
-    if(!user)p='login';
-
-    document.querySelectorAll('.pg').forEach(e=>
-        e.classList.add('hidden')
-    );
-
-    $(p+'Page').classList.remove('hidden');
-
-    $('shell').classList.toggle('hidden',p==='login');
-
-    document.querySelectorAll('nav button').forEach(b=>
-        b.classList.toggle('on',b.dataset.p===p)
-    );
-
-    if(p==='dashboard')rDash();
-    if(p==='history')rHist();
-    if(p==='reports')rRep();
-
-    $('shell').querySelector('.wrap')?.scrollTo(0,0);
-    window.scrollTo(0,0);
-}
-
-document.querySelectorAll('nav button').forEach(b=>{
-    b.onclick=()=>show(b.dataset.p);
-});
-
-
-/* AUTHENTICATION */
-
-$('loginForm').addEventListener('submit',async e=>{
-
-    e.preventDefault();
-
-    const b=e.target.querySelector('button');
-    b.disabled=true;
-    b.textContent='SIGNING IN...';
-
-    try{
-        await auth.signInWithEmailAndPassword(
-            $('em').value.trim(),
-            $('pw').value
-        );
+function repairSavedBalances(){
+  let changed=false;
+  sales.forEach(s=>{
+    const a=saleAmounts(s);
+    if(s.total!==a.total||s.paid!==a.paid||s.balance!==a.balance){
+      s.total=a.total;s.paid=a.paid;s.balance=a.balance;changed=true;
     }
-    catch(err){
-
-        note(/credential|password|user-not-found|invalid-email/.test(err.code||'')
-            ?'Incorrect email or password.'
-            :err.message
-        );
-
-    }
-
-    b.disabled=false;
-    b.textContent='SIGN IN';
-});
-
-$('out').onclick=()=>auth.signOut();
-
-
-/* LOAD USER DATA */
-
-auth.onAuthStateChanged(async u=>{
-
-    user=u;
-
-    if(u){
-
-        $('who').textContent=u.email;
-
-        try{
-
-            const s=await ref().get();
-
-            sales=s.docs.map(d=>({...d.data(),id:d.id}))
-                .sort((a,b)=>new Date(b.date)-new Date(a.date));
-
-        }
-        catch(err){
-
-            console.error(err);
-            note('Could not load receipts: '+err.message);
-
-        }
-
-        show('dashboard');
-
-    }else{
-
-        sales=[];
-        $('pw').value='';
-        show('login');
-
-    }
-
-});
-
-
-/* ITEM MANAGEMENT */
-
-const rows=()=>[...document.querySelectorAll('#items .ir')];
-
-
-/* ADD ITEM CARD */
-
-function addItem(){
-
-    const r=document.createElement('div');
-
-    r.className='ir';
-
-    r.innerHTML=`
-
-        <div class="item-heading">
-
-            <span>
-                <span class="number"></span>
-                ITEM DETAILS
-            </span>
-
-            <button type="button" class="x">Remove</button>
-
-        </div>
-
-        <div class="field full">
-            <label>ITEM NAME *</label>
-            <input class="n" placeholder="e.g. Polo shirt" required>
-        </div>
-
-        <div class="field">
-            <label>COLOUR</label>
-            <input class="c" placeholder="e.g. Black">
-        </div>
-
-        <div class="field">
-            <label>SIZE</label>
-            <select class="sz">
-                <option value="">Select size</option>
-                <option value="S">S</option>
-                <option value="M">M</option>
-                <option value="L">L</option>
-                <option value="XL">XL</option>
-                <option value="XXL">XXL</option>
-                <option value="XXXL">XXXL</option>
-                <option value="Free Size">Free Size</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>QUANTITY *</label>
-            <input class="q" type="number" min="1" step="1" value="1" required>
-        </div>
-
-        <div class="field">
-            <label>UNIT PRICE (GH₵) *</label>
-            <input class="p" type="number" min="0" step=".01" placeholder="0.00" required>
-        </div>
-
-        <div class="field full">
-            <label>ITEM SUBTOTAL</label>
-            <input class="lt" type="text" value="GH₵0.00" readonly>
-        </div>
-
-    `;
-
-
-    /* LIVE CALCULATIONS */
-
-    r.addEventListener('input',calc);
-    r.addEventListener('change',calc);
-
-
-    /* WORKING REMOVE BUTTON */
-
-    r.querySelector('.x').addEventListener('click',()=>{
-
-        const itemName=r.querySelector('.n').value.trim();
-
-        if(itemName){
-
-            if(!confirm('Remove '+itemName+' from this receipt?')){
-                return;
-            }
-
-        }
-
-        // Remove this exact card and its entered information.
-        r.remove();
-
-        updateItemNumbers();
-        calc();
-
-        note('Item removed from receipt.');
-
-    });
-
-
-    $('items').appendChild(r);
-
-    updateItemNumbers();
-    calc();
-
-    r.querySelector('.n').focus();
+    if(!Array.isArray(s.paymentHistory)){s.paymentHistory=s.paid>0?[{amount:s.paid,method:s.paymentMethod||'Payment',date:s.date||new Date().toISOString()}]:[];changed=true;}
+  });
+  if(changed)persist();
 }
-
-
-/* UPDATE ITEM NUMBERS */
-
-function updateItemNumbers(){
-
-    rows().forEach((r,index)=>{
-
-        r.querySelector('.number').textContent=
-            String(index+1).padStart(2,'0')+' / ';
-
-    });
-
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loadSales(){
+  try {const data=JSON.parse(localStorage.getItem(KEY)||'[]');sales=Array.isArray(data)?data:[];}
+  catch(e){sales=[];notify('Saved browser data could not be read.');}
 }
-
-
-/* COLLECT ITEM DETAILS */
-
-function items(){
-
-    return rows().map(r=>{
-
-        const q=Number(r.querySelector('.q').value);
-        const p=Number(r.querySelector('.p').value);
-
-        return{
-
-            name:r.querySelector('.n').value.trim(),
-
-            colorName:r.querySelector('.c').value.trim(),
-
-            size:r.querySelector('.sz').value,
-
-            quantity:q,
-
-            unitPrice:p,
-
-            lineTotal:Math.round(q*p*100)/100
-
-        };
-
-    }).filter(i=>
-        i.name &&
-        Number.isInteger(i.quantity) &&
-        i.quantity>0 &&
-        Number.isFinite(i.unitPrice) &&
-        i.unitPrice>=0
-    );
-
+function persist(){
+  try {localStorage.setItem(KEY,JSON.stringify(sales));return true;}
+  catch(e){notify('Browser storage failed. Export your data and check available storage.');return false;}
 }
-
-
-/* TOTAL CALCULATIONS */
-
-function tot(it=items()){
-
-    const subtotal=Math.round(
-        it.reduce((a,i)=>a+i.lineTotal,0)*100
-    )/100;
-
-    const delivery=Math.max(0,Number($('delivery').value)||0);
-
-    const discount=Math.max(0,Number($('discount').value)||0);
-
-    const total=Math.max(0,
-        Math.round((subtotal+delivery-discount)*100)/100
-    );
-
-    const paid=Math.max(0,Number($('paid').value)||0);
-
-    return{
-
-        subtotal,
-        delivery,
-        discount,
-        total,
-        paid,
-
-        balance:Math.max(0,
-            Math.round((total-paid)*100)/100
-        )
-
-    };
-
+function notify(message){
+  $('toast').textContent=message;$('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200);
 }
-
-
-/* RECALCULATE EVERYTHING */
-
-function calc(){
-
-    rows().forEach(r=>{
-
-        const q=Number(r.querySelector('.q').value)||0;
-        const p=Number(r.querySelector('.p').value)||0;
-
-        r.querySelector('.lt').value=money(q*p);
-
-    });
-
-    const t=tot();
-
-    $('vSub').textContent=money(t.subtotal);
-    $('vTotal').textContent=money(t.total);
-    $('vBal').textContent=money(t.balance);
-
+function showPage(page){
+  if(page!=='login'&&!isAuthenticated())page='login';
+  document.querySelectorAll('[id$="Page"]').forEach(el=>el.classList.add('hidden'));
+  const app=document.querySelector('.app');
+  if(page==='login'){
+    $('loginPage').classList.remove('hidden');
+    if(app)app.style.display='none';
+    return;
+  }
+  $(page+'Page').classList.remove('hidden');
+  if(app)app.style.display='grid';
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  const names={dashboard:['OVERVIEW','Business overview'],new:['NEW RECEIPT','Create receipt'],history:['TRANSACTIONS','Transaction history'],reports:['REPORTS','Sales reports'],receipt:['RECEIPT','Receipt preview']};
+  $('crumb').textContent=names[page][0];$('topTitle').textContent=names[page][1];
+  if(page==='dashboard')renderDashboard();
+  if(page==='history')renderHistory();
+  if(page==='reports')renderReports();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-['delivery','discount','paid'].forEach(id=>
-    $(id).addEventListener('input',calc)
-);
-
-
-/* CLEAR FORM */
-
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addItem(name='',qty=1,price=''){
+  const row=document.createElement('div');row.className='item-row';
+  row.innerHTML=`<input class="item-name" placeholder="Shirt, jeans…" aria-label="Item name" value="${escapeHTML(name)}"><input class="item-qty" type="number" min="1" step="1" value="${qty}" aria-label="Quantity"><input class="item-price" type="number" min="0" step=".01" placeholder="0.00" value="${price}" aria-label="Unit price"><span class="line-total">GH₵0.00</span><button type="button" class="remove" title="Remove item" aria-label="Remove item">×</button>`;
+  row.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));
+  row.querySelector('.remove').addEventListener('click',()=>{row.remove();if(!$('items').children.length)addItem();calculate();});$('items').appendChild(row);calculate();
+}
+function itemData(){
+  return [...$('items').querySelectorAll('.item-row')].map(row=>{
+    const name=row.querySelector('.item-name').value.trim();
+    const quantity=Number(row.querySelector('.item-qty').value);
+    const unitPrice=Number(row.querySelector('.item-price').value);
+    return {name,quantity,unitPrice,lineTotal:Math.round(quantity*unitPrice*100)/100};
+  }).filter(i=>i.name&&i.quantity>0&&i.unitPrice>=0);
+}
+function calcTotals(items=itemData()){
+  const subtotalCents=items.reduce((sum,i)=>sum+toCents(i.quantity*i.unitPrice),0);
+  const deliveryCents=Math.max(0,toCents($('delivery').value));
+  const discountCents=Math.max(0,toCents($('discount').value));
+  const totalCents=Math.max(0,subtotalCents+deliveryCents-discountCents);
+  const paidCents=Math.max(0,toCents($('amountPaid').value));
+  return {
+    subtotal:fromCents(subtotalCents),
+    delivery:fromCents(deliveryCents),
+    discount:fromCents(discountCents),
+    total:fromCents(totalCents),
+    paid:fromCents(paidCents),
+    balance:fromCents(Math.max(0,totalCents-paidCents))
+  };
+}
+function calculate(){
+  $('items').querySelectorAll('.item-row').forEach(row=>{
+    const qty=Math.max(0,Number(row.querySelector('.item-qty').value)||0);
+    const price=Math.max(0,Number(row.querySelector('.item-price').value)||0);
+    row.querySelector('.line-total').textContent=money(qty*price);
+  });
+  const t=calcTotals();
+  $('subtotalView').textContent=money(t.subtotal);$('deliveryView').textContent=money(t.delivery);$('discountView').textContent='− '+money(t.discount);$('totalView').textContent=money(t.total);$('balanceView').textContent=money(t.balance);
+}
+['delivery','discount','amountPaid'].forEach(id=>$(id).addEventListener('input',calculate));
 function resetForm(){
-
-    $('saleForm').reset();
-
-    $('items').innerHTML='';
-
-    addItem();
-
-    $('vSub').textContent=money(0);
-    $('vTotal').textContent=money(0);
-    $('vBal').textContent=money(0);
-
-    document.querySelectorAll('input[name="ps"]').forEach(r=>
-        r.checked=false
-    );
-
+  $('saleForm').reset();$('items').innerHTML='';addItem();calculate();
 }
-
-$('clearBtn').onclick=()=>{
-
-    if(!confirm('Clear all receipt information?')){
-        return;
-    }
-
-    resetForm();
-    note('Receipt form cleared.');
-
-};
-
-
-/* RECEIPT NUMBER */
-
-function rno(){
-
-    const n=new Date();
-
-    const d=String(n.getFullYear()).slice(-2)+
-        String(n.getMonth()+1).padStart(2,'0')+
-        String(n.getDate()).padStart(2,'0');
-
-    let x;
-
-    do{
-
-        x='MNG-'+d+'-'+Math.random()
-            .toString(36).slice(2,7).toUpperCase();
-
-    }while(sales.some(s=>s.receiptNumber===x));
-
-    return x;
-
+function paymentStatus(sale){
+  const a=saleAmounts(sale);
+  if(a.balance===0)return 'Paid';
+  if(a.paid>0)return 'Partially Paid';
+  return 'Unpaid';
 }
-
-
-/* SAVE RECEIPT */
-
-$('saleForm').addEventListener('submit',async e=>{
-
-    e.preventDefault();
-
-    const it=items();
-
-    if(!it.length){
-
-        return note('Add at least one complete item with a name, quantity and price.');
-
-    }
-
-    // Check all item cards before saving.
-    for(const r of rows()){
-
-        const name=r.querySelector('.n').value.trim();
-        const q=Number(r.querySelector('.q').value);
-        const p=r.querySelector('.p').value;
-
-        if(!name || !Number.isInteger(q) || q<1 || p==='' || !Number.isFinite(Number(p)) || Number(p)<0){
-
-            return note('Complete all item details or remove the unfinished item.');
-
-        }
-
-    }
-
-    const t=tot(it);
-
-    const ps=document.querySelector('input[name=ps]:checked');
-
-    if(!ps){
-        return note('Choose a payment status.');
-    }
-
-    if(t.paid>t.total){
-        return note('Amount received cannot exceed the total due.');
-    }
-
-    if(t.delivery<0 || t.discount<0 || t.paid<0){
-        return note('Payment amounts cannot be negative.');
-    }
-
-    const sale={
-
-        receiptNumber:rno(),
-
-        date:new Date().toISOString(),
-
-        customerName:$('cn').value.trim(),
-
-        customerPhone:$('cp').value.trim(),
-
-        customerAddress:$('ca').value.trim(),
-
-        items:it,
-
-        ...t,
-
-        paymentMethod:$('pm').value,
-
-        paymentStatus:cleanStatus(ps.value),
-
-        notes:$('nt').value.trim()
-
-    };
-
-    if(!sale.customerName){
-        return note('Enter the customer name.');
-    }
-
-    $('saveBtn').disabled=true;
-    $('saveBtn').textContent='Saving...';
-
-    try{
-
-        const d=ref().doc();
-
-        await d.set(sale);
-
-        sale.id=d.id;
-
-        sales.unshift(sale);
-
-        resetForm();
-
-        openR(sale.id);
-
-        note('Receipt saved successfully.');
-
-    }
-    catch(err){
-
-        console.error(err);
-
-        note('Not saved: '+err.message);
-
-    }
-
-    $('saveBtn').disabled=false;
-    $('saveBtn').textContent='Save receipt →';
-
+function makeReceiptNumber(){
+  const now=new Date();
+  const date=now.getFullYear().toString().slice(-2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  let number;
+  do {number='MNG-'+date+'-'+Math.random().toString(36).slice(2,7).toUpperCase();}
+  while(sales.some(s=>s.receiptNumber===number));
+  return number;
+}
+$('saleForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const items=itemData();
+  if(!items.length){notify('Add at least one valid item with a name, quantity and price.');return;}
+  const totals=calcTotals(items);
+  if(totals.discount>totals.subtotal+totals.delivery){notify('Discount cannot exceed the subtotal plus delivery.');return;}
+  if(totals.paid>totals.total){notify('Amount received cannot exceed the total due in this version.');return;}
+  const sale={
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),
+    receiptNumber:makeReceiptNumber(),date:new Date().toISOString(),
+    customerName:$('customerName').value.trim(),
+    customerPhone:$('customerPhone').value.trim(),
+    customerAddress:$('customerAddress').value.trim(),
+    items,subtotal:totals.subtotal,delivery:totals.delivery,discount:totals.discount,
+    total:totals.total,paid:totals.paid,balance:totals.balance,
+    paymentHistory:totals.paid>0?[{amount:totals.paid,method:$('paymentMethod').value,date:new Date().toISOString()}]:[],
+    paymentMethod:$('paymentMethod').value,orderStatus:$('orderStatus').value,
+    notes:$('notes').value.trim()
+  };
+  if(!sale.customerName){notify('Enter the customer name.');return;}
+  sales.unshift(sale);
+  if(!persist()){sales.shift();return;}
+  currentReceipt=sale;renderDashboard();renderHistory();renderReceipt(sale);resetForm();showPage('receipt');
+  notify('Receipt saved successfully.');
 });
-
-
-/* TRANSACTION ROWS */
-
-const row=s=>`
-
-<td>
-    <b>${esc(s.receiptNumber)}</b>
-    <br>
-    <small style="color:#77736E">
-        ${esc(s.customerName)}
-        ${s.customerPhone?' · '+esc(s.customerPhone):''}
-    </small>
-</td>
-
-<td>${dt(s.date)}</td>
-
-`;
-
-const acts=s=>`
-
-<button class="lk" onclick="openR('${s.id}')">View / Print</button>
-
-<button class="lk" style="color:#AE3232"
-    onclick="del('${s.id}')">Delete</button>
-
-`;
-
-
-/* DASHBOARD */
-
-function rDash(){
-
-    const T=sales.reduce((a,s)=>a+(s.total||0),0);
-
-    const P=sales.reduce((a,s)=>a+(s.paid||0),0);
-
-    const B=sales.reduce((a,s)=>a+(s.balance||0),0);
-
-    $('dS').textContent=money(T);
-    $('dP').textContent=money(P);
-    $('dB').textContent=money(B);
-    $('dC').textContent=sales.length;
-
-    $('dR').innerHTML=sales.slice(0,5).map(s=>`
-
-        <tr>
-            ${row(s)}
-            <td><b>${money(s.total)}</b></td>
-            <td>${pill(s.paymentStatus)}</td>
-            <td>${acts(s)}</td>
-        </tr>
-
-    `).join('');
-
-    $('dE').classList.toggle('hidden',sales.length>0);
-
+function dateText(iso){return new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function statusClass(status){return status==='Paid'?'paid':status==='Unpaid'?'unpaid':'partial';}
+function statusPill(status){return `<span class="pill ${statusClass(status)}">${escapeHTML(status)}</span>`;}
+function actionButtons(s){
+  return `<button class="link-btn" onclick="openReceipt('${s.id}')">View / Print</button><button class="link-btn delete-btn" onclick="deleteSale('${escapeHTML(s.id)}','${escapeHTML(s.receiptNumber)}')" title="Delete">🗑️</button>`;
 }
-
-
-/* TRANSACTIONS */
-
-function rHist(){
-
-    const q=$('q').value.toLowerCase().trim();
-
-    const f=$('sf').value;
-
-    const l=sales.filter(s=>
-
-        (!q||[
-            s.receiptNumber,
-            s.customerName,
-            s.customerPhone
-        ].join(' ').toLowerCase().includes(q))
-
-        &&(!f||cleanStatus(s.paymentStatus)===f)
-
-    );
-
-    $('hR').innerHTML=l.map(s=>`
-
-        <tr>
-            ${row(s)}
-            <td>${money(s.total)}</td>
-            <td>${money(s.paid)}</td>
-            <td>${money(s.balance)}</td>
-            <td>${pill(s.paymentStatus)}</td>
-            <td>${acts(s)}</td>
-        </tr>
-
-    `).join('');
-
-    $('hE').classList.toggle('hidden',l.length>0);
-
+function deleteSale(id,receiptNumber){
+  if(!confirm('Delete receipt '+escapeHTML(receiptNumber)+'? This cannot be undone.'))return;
+  const idx=sales.findIndex(x=>x.id===id);
+  if(idx===-1)return notify('Receipt not found.');
+  const removed=sales.splice(idx,1)[0];
+  if(!persist()){sales.splice(idx,0,removed);return;}
+  if(currentReceipt&&currentReceipt.id===id){currentReceipt=null;showPage('dashboard');}
+  renderDashboard();renderHistory();renderReports();
+  notify('Receipt deleted.');
 }
-
-$('q').addEventListener('input',rHist);
-$('sf').addEventListener('change',rHist);
-
-
-/* REPORTS */
-
-function rRep(){
-
-    const T=sales.reduce((a,s)=>a+(s.total||0),0);
-
-    const P=sales.reduce((a,s)=>a+(s.paid||0),0);
-
-    const B=sales.reduce((a,s)=>a+(s.balance||0),0);
-
-    $('rS').textContent=money(T);
-    $('rP').textContent=money(P);
-    $('rB').textContent=money(B);
-
-    $('rA').textContent=money(
-        sales.length?T/sales.length:0
-    );
-
-
-    $('sB').innerHTML=['Paid','Unpaid'].map(k=>{
-
-        const c=sales.filter(s=>
-            cleanStatus(s.paymentStatus)===k
-        ).length;
-
-        const p=sales.length?c/sales.length*100:0;
-
-        return`
-
-            <div class="bl">
-                <span>${k}</span>
-                <b>${c} (${p.toFixed(0)}%)</b>
-            </div>
-
-            <div class="bar">
-                <i style="width:${p}%"></i>
-            </div>
-
-        `;
-
-    }).join('');
-
-
-    const ms=[...new Set(sales.map(s=>s.paymentMethod))];
-
-    const am=m=>sales.filter(s=>
-        s.paymentMethod===m
-    ).reduce((a,s)=>a+(s.paid||0),0);
-
-    const mx=Math.max(1,...ms.map(am));
-
-    $('mB').innerHTML=ms.length
-
-        ?ms.map(m=>`
-
-            <div class="bl">
-                <span>${esc(m)}</span>
-                <b>${money(am(m))}</b>
-            </div>
-
-            <div class="bar">
-                <i style="width:${am(m)/mx*100}%"></i>
-            </div>
-
-        `).join('')
-
-        :'<div class="empty">Appears after receipts are saved.</div>';
-
+function renderDashboard(){
+  const total=sales.reduce((n,s)=>n+saleAmounts(s).total,0),paid=sales.reduce((n,s)=>n+saleAmounts(s).paid,0),balance=sales.reduce((n,s)=>n+saleAmounts(s).balance,0);
+  $('statSales').textContent=money(total);$('statPaid').textContent=money(paid);$('statBalance').textContent=money(balance);$('statCount').textContent=sales.length;
+  $('recentRows').innerHTML=sales.slice(0,5).map(s=>`<tr><td><div class="customer">${escapeHTML(s.receiptNumber)}</div><div class="subtext">${escapeHTML(s.customerName)}</div></td><td>${dateText(s.date)}</td><td><strong>${money(s.total)}</strong></td><td>${escapeHTML(s.paymentMethod)}</td><td>${statusPill(paymentStatus(s))}</td><td>${actionButtons(s)}</td></tr>`).join('');
+  $('recentEmpty').classList.toggle('hidden',sales.length>0);
 }
-
-
-/* RECEIPT DISPLAY */
-
-function openR(id){
-
-    const s=sales.find(x=>x.id===id);
-
-    if(!s){
-        return note('Receipt not found.');
-    }
-
-    const status=cleanStatus(s.paymentStatus);
-
-    const col=status==='Paid'?'#13734D':'#AE3232';
-
-    $('rc').innerHTML=`
-
-        <div class="rh">
-
-            <img src="logo-mark-clean.png" alt="Maungu">
-
-            <div>
-                <h2 style="margin:0">MAUNGU</h2>
-                <small style="color:#777">
-                    Maungu's Couture and Trade · Men's Fashion · Ghana
-                </small>
-            </div>
-
-        </div>
-
-
-        <div class="rm">
-
-            <div>
-                <b>RECEIPT</b>
-                <br><br>
-                <b>${esc(s.receiptNumber)}</b>
-                <br>
-                <span style="color:#777">${dt(s.date)}</span>
-            </div>
-
-            <div style="text-align:right">
-                <b>CUSTOMER</b>
-                <br><br>
-                ${esc(s.customerName)}
-                <br>
-                ${esc(s.customerPhone)}
-                <br>
-                ${esc(s.customerAddress)}
-            </div>
-
-        </div>
-
-
-        <div class="tw">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Colour</th>
-                        <th>Size</th>
-                        <th>Qty</th>
-                        <th>Unit price</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    ${(s.items||[]).map(i=>`
-
-                        <tr>
-                            <td><b>${esc(i.name)}</b></td>
-                            <td>${esc(i.colorName||'—')}</td>
-                            <td>${esc(i.size||'—')}</td>
-                            <td>${i.quantity}</td>
-                            <td>${money(i.unitPrice)}</td>
-                            <td>${money(i.lineTotal)}</td>
-                        </tr>
-
-                    `).join('')}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-
-        <div class="rt">
-
-            <div class="tl">
-                <span>Subtotal</span>
-                <b>${money(s.subtotal)}</b>
-            </div>
-
-            <div class="tl">
-                <span>Delivery</span>
-                <b>${money(s.delivery)}</b>
-            </div>
-
-            <div class="tl">
-                <span>Discount</span>
-                <b>− ${money(s.discount)}</b>
-            </div>
-
-            <div class="tl big">
-                <span>Total</span>
-                <b>${money(s.total)}</b>
-            </div>
-
-            <div class="tl">
-                <span>Amount received</span>
-                <b>${money(s.paid)}</b>
-            </div>
-
-            <div class="tl">
-                <span>Balance</span>
-                <b>${money(s.balance)}</b>
-            </div>
-
-        </div>
-
-
-        <p style="font-size:12px;line-height:1.8">
-
-            <b>Payment method:</b> ${esc(s.paymentMethod)}
-
-            <br>
-
-            <b>Status:</b>
-            <b style="color:${col}">${status}</b>
-
-            ${s.notes?'<br><b>Notes:</b> '+esc(s.notes):''}
-
-        </p>
-
-
-        <div class="th">
-            <b>Thank you for shopping with Maungu.</b>
-            <br>
-            Style that speaks for you.
-        </div>
-
-    `;
-
-    show('receipt');
-
+function renderHistory(){
+  const q=$('searchInput').value.toLowerCase().trim(),filter=$('statusFilter').value;
+  const list=sales.filter(s=>(!q||[s.receiptNumber,s.customerName,s.customerPhone].join(' ').toLowerCase().includes(q))&&(!filter||paymentStatus(s)===filter));
+  $('historyRows').innerHTML=list.map(s=>{const a=saleAmounts(s);return `<tr><td><div class="customer">${escapeHTML(s.receiptNumber)}</div><div class="subtext">${escapeHTML(s.customerName)} · ${escapeHTML(s.customerPhone||'No phone')}</div></td><td>${dateText(s.date)}</td><td>${money(a.total)}</td><td>${money(a.paid)}</td><td>${money(a.balance)}</td><td>${statusPill(paymentStatus(s))}</td><td>${actionButtons(s)}</td></tr>`;}).join('');
+  $('historyEmpty').classList.toggle('hidden',list.length>0);
 }
-
-
-/* DELETE SAVED RECEIPT */
-
-async function del(id){
-
-    const s=sales.find(x=>x.id===id);
-
-    if(!s||!confirm(
-        'Delete receipt '+s.receiptNumber+'? This cannot be undone.'
-    )){
-        return;
-    }
-
-    try{
-
-        await ref().doc(id).delete();
-
-        sales=sales.filter(x=>x.id!==id);
-
-        rDash();
-        rHist();
-        rRep();
-
-        note('Receipt deleted.');
-
-    }
-    catch(err){
-
-        note('Could not delete: '+err.message);
-
-    }
-
-}
-
-
-/* DOWNLOAD FILES */
-
-function dl(n,c,t){
-
-    const a=document.createElement('a');
-
-    const url=URL.createObjectURL(
-        new Blob([c],{type:t})
-    );
-
-    a.href=url;
-    a.download=n;
-    a.click();
-
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-}
-
-
-/* CSV BACKUP */
-
-function csv(){
-
-    const r=[[
-        'Receipt','Date','Customer','Phone','Address',
-        'Subtotal','Delivery','Discount','Total','Paid',
-        'Balance','Method','Status','Items'
-    ]];
-
-    sales.forEach(s=>{
-
-        r.push([
-
-            s.receiptNumber,
-            dt(s.date),
-            s.customerName,
-            s.customerPhone,
-            s.customerAddress,
-            s.subtotal,
-            s.delivery,
-            s.discount,
-            s.total,
-            s.paid,
-            s.balance,
-            s.paymentMethod,
-            cleanStatus(s.paymentStatus),
-
-            (s.items||[]).map(i=>
-                i.name+
-                ' ('+(i.colorName||'No colour')+') '+
-                '['+(i.size||'No size')+'] x'+
-                i.quantity
-            ).join('; ')
-
-        ]);
-
+$('searchInput').addEventListener('input',renderHistory);$('statusFilter').addEventListener('change',renderHistory);
+function renderReports(){
+  const total=sales.reduce((n,s)=>n+saleAmounts(s).total,0),paid=sales.reduce((n,s)=>n+saleAmounts(s).paid,0),balance=sales.reduce((n,s)=>n+saleAmounts(s).balance,0);
+  $('reportSales').textContent=money(total);$('reportPaid').textContent=money(paid);$('reportBalance').textContent=money(balance);$('reportAverage').textContent=money(sales.length?total/sales.length:0);
+  const delivered=sales.filter(s=>s.orderStatus==='Delivered').length;
+  const pending=sales.filter(s=>s.orderStatus&&s.orderStatus!=='Delivered'&&s.orderStatus!=='Cancelled').length;
+  $('reportDelivered').textContent=delivered;$('reportPending').textContent=pending;
+  const statuses=['Paid','Partially Paid','Unpaid'];
+  $('statusBars').innerHTML=statuses.map(status=>{
+    const count=sales.filter(s=>paymentStatus(s)===status).length;
+    const pct=sales.length?count/sales.length*100:0;
+    return `<div><div class="bar-label"><span>${status}</span><strong>${count} (${pct.toFixed(0)}%)</strong></div><div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+  const methods=[...new Set(sales.map(s=>s.paymentMethod))];
+  $('methodBars').innerHTML=methods.length?methods.map(method=>{
+    const amount=sales.filter(s=>s.paymentMethod===method).reduce((n,s)=>n+saleAmounts(s).paid,0);
+    const max=Math.max(1,...methods.map(m=>sales.filter(s=>s.paymentMethod===m).reduce((n,s)=>n+saleAmounts(s).paid,0)));
+    return `<div><div class="bar-label"><span>${escapeHTML(method)}</span><strong>${money(amount)}</strong></div><div class="bar"><div class="bar-fill" style="width:${amount/max*100}%"></div></div></div>`;
+  }).join(''):'<div class="empty">Payment methods will appear after receipts are saved.</div>';
+  const orderStates=['Pending','Processing','Ready','Delivered','Cancelled'];
+  $('orderStatusBars').innerHTML=orderStates.map(state=>{
+    const count=sales.filter(s=>s.orderStatus===state).length;
+    const pct=sales.length?count/sales.length*100:0;
+    const reached=state==='Delivered';
+    return `<div><div class="bar-label"><span>${escapeHTML(state)}</span><strong>${count} (${pct.toFixed(0)}%)</strong></div><div class="bar"><div class="bar-fill" style="width:${pct}%;background:${reached?'var(--green)':'var(--orange)'}"></div></div></div>`;
+  }).join('')||'<div class="empty">Order status will appear after receipts are saved.</div>';
+  const orderMix=['Delivered','Ready','Processing','Pending','Cancelled'];
+  const orderCount=sales.length;
+  const counts=orderMix.map(st=>sales.filter(s=>s.orderStatus===st).length);
+  const colors={Delivered:'var(--green)',Ready:'var(--orange)',Processing:'#FFC93C',Pending:'#C9C4BD',Cancelled:'#C33D3D'};
+  const data=counts.map((c,i)=>({label:orderMix[i],value:c,color:colors[orderMix[i]]}));
+  const hasData=orderCount>0&&data.some(d=>d.value>0);
+  if(hasData){
+    const ctx=$('pieChart').getContext('2d');
+    if(window.pieChartInstance)window.pieChartInstance.destroy();
+    window.pieChartInstance=new Chart(ctx,{
+      type:'pie',
+      data:{
+        labels:data.filter(d=>d.value>0).map(d=>d.label),
+        datasets:[{data:data.filter(d=>d.value>0).map(d=>d.value),backgroundColor:data.filter(d=>d.value>0).map(d=>d.color)}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:true}}}
     });
-
-    dl(
-        'maungu-receipts.csv',
-
-        '\ufeff'+r.map(x=>
-            x.map(v=>
-                '"'+String(v??'').replace(/"/g,'""')+'"'
-            ).join(',')
-        ).join('\r\n'),
-
-        'text/csv;charset=utf-8;'
-    );
-
+    $('pieLegend').innerHTML=data.filter(d=>d.value>0).map(d=>`<div class="pie-leg"><span class="pie-dot" style="background:${d.color}"></span><span>${escapeHTML(d.label)}</span><strong>${d.value} (${Math.round(d.value/orderCount*100)}%)</strong></div>`).join('');
+  } else {
+    $('pieChart').getContext('2d').clearRect(0,0,170,170);
+    $('pieLegend').innerHTML='<div class="empty">No orders yet.</div>';
+  }
+}
+function renderReceipt(s){
+  const amounts=saleAmounts(s);
+  s.total=amounts.total;s.paid=amounts.paid;s.balance=amounts.balance;
+  const items=s.items.map(i=>`<tr><td>${escapeHTML(i.name)}</td><td>${i.quantity}</td><td>${money(i.unitPrice)}</td><td>${money(i.lineTotal)}</td></tr>`).join('');
+  $('printReceipt').innerHTML=`
+    <div class="receipt-brand"><div class="brand-mark"><img src="assets/logo-mark-clean.png" alt="MAUNGU logo" style="width:100%;height:100%;object-fit:contain;display:block"></div><div><h2>MAUNGU</h2><p>Maungu's Couture and Trade · Men's Fashion · Ghana</p></div></div>
+    <div class="receipt-meta"><div><strong>RECEIPT</strong><br><br><b>${escapeHTML(s.receiptNumber)}</b><br><span style="color:#777">${dateText(s.date)}</span></div>
+    <div style="text-align:right"><strong>CUSTOMER</strong><br><br>${escapeHTML(s.customerName)}<br>${escapeHTML(s.customerPhone||'')}<br>${escapeHTML(s.customerAddress||'')}</div></div>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${items}</tbody></table>
+    <div class="receipt-total">
+      <div class="total-line"><span>Subtotal</span><strong>${money(s.subtotal)}</strong></div>
+      <div class="total-line"><span>Delivery</span><strong>${money(s.delivery)}</strong></div>
+      <div class="total-line"><span>Discount</span><strong>− ${money(s.discount)}</strong></div>
+      <div class="total-line grand"><span>Total due</span><strong>${money(amounts.total)}</strong></div>
+      <div class="total-line"><span>Total received</span><strong>${money(amounts.paid)}</strong></div>
+      <div class="total-line"><span>Balance outstanding</span><strong>${money(amounts.balance)}</strong></div>
+    </div>
+    <div style="margin-top:20px;font-size:12px;line-height:1.8"><strong>Payment method:</strong> ${escapeHTML(s.paymentMethod)}<br><strong>Payment status:</strong> ${paymentStatus(s)}${s.notes?'<br><strong>Notes:</strong> '+escapeHTML(s.notes):''}</div>
+    <div class="status-update no-print" style="margin-top:14px">
+      <label>Record an additional payment</label>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,1fr) auto;gap:8px">
+        <input id="additionalPayment" type="number" min="0.01" step="0.01" max="${amounts.balance.toFixed(2)}" placeholder="Amount (GH₵)" ${amounts.balance<=0?'disabled':''}>
+        <select id="additionalPaymentMethod" ${amounts.balance<=0?'disabled':''}><option>Mobile Money</option><option>Cash</option><option>Bank Transfer</option><option>Other</option></select>
+        <button class="btn btn-primary" type="button" onclick="recordAdditionalPayment('${escapeHTML(s.id)}')" ${amounts.balance<=0?'disabled':''}>Add payment</button>
+      </div>
+      <div class="subtext" style="margin-top:8px">${amounts.balance<=0?'This receipt is fully paid.':'Only the outstanding balance can be collected.'}</div>
+    </div>
+    ${Array.isArray(s.paymentHistory)&&s.paymentHistory.length?`<div class="status-update"><label>Payment history</label>${s.paymentHistory.map(p=>`<div class="total-line" style="padding:6px 0"><span>${escapeHTML(p.method||'Payment')} · ${dateText(p.date||s.date)}</span><strong>${money(p.amount)}</strong></div>`).join('')}</div>`:''}
+    <div class="tracker">
+      <div class="tracker-step ${s.orderStatus==='Pending'?'active':s.orderStatus&&['Processing','Ready','Delivered'].includes(s.orderStatus)?'done':''}"><div class="tracker-dot">1</div><div class="tracker-label">Pending</div></div>
+      <div class="tracker-step ${s.orderStatus==='Processing'?'active':s.orderStatus&&['Ready','Delivered'].includes(s.orderStatus)?'done':''}"><div class="tracker-dot">2</div><div class="tracker-label">Processing</div></div>
+      <div class="tracker-step ${s.orderStatus==='Ready'?'active':s.orderStatus==='Delivered'?'done':''}"><div class="tracker-dot">3</div><div class="tracker-label">Ready</div></div>
+      <div class="tracker-step ${s.orderStatus==='Delivered'?'active':''}"><div class="tracker-dot">4</div><div class="tracker-label">Delivered</div></div>
+    </div>
+    <div class="tracker-note">Order ${s.orderStatus==='Delivered'?'has reached the customer':s.orderStatus==='Ready'?'is ready for pickup':s.orderStatus==='Processing'?'is being prepared':'is awaiting processing'}</div>
+    <div class="status-update">
+      <label>Update order status</label>
+      <select id="receiptStatus" onchange="updateOrderStatus('${escapeHTML(s.id)}',this.value)">
+        <option value="Pending" ${s.orderStatus==='Pending'?'selected':''}>Pending</option>
+        <option value="Processing" ${s.orderStatus==='Processing'?'selected':''}>Processing</option>
+        <option value="Ready" ${s.orderStatus==='Ready'?'selected':''}>Ready</option>
+        <option value="Delivered" ${s.orderStatus==='Delivered'?'selected':''}>Delivered</option>
+        <option value="Cancelled" ${s.orderStatus==='Cancelled'?'selected':''}>Cancelled</option>
+      </select>
+    </div>
+    <div class="receipt-thanks"><strong>Thank you for shopping with Maungu.</strong><br>Style that speaks for you.</div>`;
+}
+function recordAdditionalPayment(id){
+  const sale=sales.find(x=>x.id===id);
+  if(!sale)return notify('Receipt not found.');
+  const input=$('additionalPayment');
+  const method=$('additionalPaymentMethod')?.value||'Other';
+  const amountCents=toCents(input?.value);
+  const current=saleAmounts(sale);
+  const balanceCents=toCents(current.balance);
+  if(amountCents<=0)return notify('Enter a payment amount greater than zero.');
+  if(amountCents>balanceCents)return notify('Payment cannot be greater than the outstanding balance of '+money(current.balance)+'.');
+  const oldPaid=sale.paid,oldBalance=sale.balance,oldHistory=Array.isArray(sale.paymentHistory)?[...sale.paymentHistory]:[];
+  sale.paid=fromCents(toCents(current.paid)+amountCents);
+  sale.balance=fromCents(Math.max(0,toCents(current.total)-toCents(sale.paid)));
+  sale.paymentHistory=oldHistory.concat([{amount:fromCents(amountCents),method,date:new Date().toISOString()}]);
+  sale.lastPaymentMethod=method;
+  if(!persist()){
+    sale.paid=oldPaid;sale.balance=oldBalance;sale.paymentHistory=oldHistory;
+    return;
+  }
+  currentReceipt=sale;
+  renderDashboard();renderHistory();renderReports();renderReceipt(sale);
+  notify('Payment of '+money(fromCents(amountCents))+' recorded. Balance: '+money(sale.balance)+'.');
 }
 
-
-/* JSON BACKUP */
-
-function json(){
-
-    const backup=sales.map(s=>({
-        ...s,
-        paymentStatus:cleanStatus(s.paymentStatus)
-    }));
-
-    dl(
-        'maungu-backup.json',
-        JSON.stringify(backup,null,2),
-        'application/json'
-    );
-
+function updateOrderStatus(id,newStatus){
+  const s=sales.find(x=>x.id===id);if(!s)return;
+  s.orderStatus=newStatus;
+  if(!persist()){notify('Could not save status.');return;}
+  notify('Order status updated to '+newStatus+'.');
+  renderReports();renderHistory();
+  if(currentReceipt&&currentReceipt.id===id){renderReceipt(s);}
 }
-
-
-/* INITIALISE */
-
-$('addItemBtn').addEventListener('click',addItem);
-
-addItem();
-
-
-/* PWA SERVICE WORKER REGISTRATION */
-
-if('serviceWorker' in navigator){
-
-    window.addEventListener('load',()=>{
-
-        navigator.serviceWorker.register('./sw.js')
-            .then(reg=>{
-                console.log('Maungu app registered:',reg.scope);
-            })
-            .catch(err=>{
-                console.error('PWA registration error:',err);
-            });
-
-    });
-
+function openReceipt(id){
+  const s=sales.find(x=>x.id===id);if(!s)return notify('Receipt not found.');
+  currentReceipt=s;renderReceipt(s);showPage('receipt');
 }
+function printCurrent(){
+  if(!currentReceipt)return;
+  document.body.classList.add('printing');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing'),700);
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+function downloadFile(filename,content,type){
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+function exportCSV(){
+  const header=['Receipt Number','Date','Customer','Phone','Delivery address','Subtotal','Delivery','Discount','Total','Paid','Balance','Payment method','Payment status','Order status','Reached customer','Items'];
+  const rows=[header];
+  sales.forEach(s=>rows.push([
+    s.receiptNumber,dateText(s.date),s.customerName,s.customerPhone,s.customerAddress||'',s.subtotal,
+    s.delivery,s.discount,saleAmounts(s).total,saleAmounts(s).paid,saleAmounts(s).balance,s.paymentMethod,
+    paymentStatus(s),s.orderStatus||'',s.orderStatus==='Delivered'?'Yes':'No',(s.items||[]).map(i=>`${i.name} x${i.quantity}`).join('; ')
+  ]));
+  const csv=rows.map(row=>row.map(value=>{
+    const v=String(value??'');
+    return `"${v.replace(/"/g,'""')}"`;
+  }).join(',')).join('\r\n');
+  downloadFile('maungu-receipts-customer-report.csv','\ufeff'+csv,'text/csv;charset=utf-8;');
+}
+function exportJSON(){
+  downloadFile('maungu-receipts-backup.json',JSON.stringify(sales,null,2),'application/json');
+}
+const USER_KEY='maungu_user';
+let currentAuthUser = null;
+function isAuthenticated(){return !!currentAuthUser;}
+function isAdmin(){return false;}
+function togglePassword(btn){
+  const input=btn.previousElementSibling;
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  btn.textContent=show?'Hide':'Show';
+}
+async function login(email,password){
+  if(!email||!password){notify('Please enter your email and password.');return false;}
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){notify(error.message==='Invalid login credentials'?'Incorrect email or password.':error.message);return false;}
+  currentAuthUser=data.user;
+  localStorage.setItem(USER_KEY,data.user.email||email);
+  $('userLabel').textContent=data.user.email||email;
+  notify('Signed in successfully.');
+  return true;
+}
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){notify('Could not sign out: '+error.message);return;}
+  currentAuthUser=null;
+  localStorage.removeItem(USER_KEY);
+  $('userLabel').textContent='Business workspace';
+  showPage('login');
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('loginEmail').value.trim();
+  const password=$('loginPassword').value;
+  const submitButton=$('loginForm').querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  try {if(await login(email,password)){renderDashboard();renderHistory();renderReports();showPage('dashboard');}}
+  catch(error){notify('Sign-in failed. Check your internet connection and Supabase settings.');console.error(error);}
+  finally {submitButton.disabled=false;}
+});
+async function startApp(){
+  loadSales();
+  repairSavedBalances();
+  addItem();
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)console.error('Supabase session check failed:',error.message);
+  currentAuthUser=data?.session?.user||null;
+  const user=currentAuthUser?.email||localStorage.getItem(USER_KEY);
+  if(currentAuthUser){
+    localStorage.setItem(USER_KEY,user||'');
+    $('userLabel').textContent=user||'Business workspace';
+    renderDashboard();renderHistory();renderReports();showPage('dashboard');
+  }else{
+    localStorage.removeItem(USER_KEY);
+    showPage('login');
+  }
+}
+$('signOutBtn').addEventListener('click',logout);
+startApp();
 
 </script>
-
 </body>
 </html>
